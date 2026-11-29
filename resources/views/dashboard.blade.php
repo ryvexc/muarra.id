@@ -1,98 +1,353 @@
+
 @extends("layout.admin.main")
 
 @section("content")
     <section>
         <div class="page-header">
             <div>
-                <h1>Transactions</h1>
-                <p>Manage all transactions in one place.</p>
+                <h1>Dashboard</h1>
+                <p>Here's what's happening with your business today.</p>
             </div>
-            
-            <button class="btn-primary">
-                <i class="fa-solid fa-plus"></i>
-                New Order
-            </button>
+
+            {{-- <div class="header-actions">
+                <select class="form-control" id="dashboardPeriod">
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month" selected>This Month</option>
+                    <option value="year">This Year</option>
+                </select>
+            </div> --}}
         </div>
-        <div>
-            <div class="card">
-                <div class="toolbar">
-                    <div class="search">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2">
-                            <circle cx="11" cy="11" r="7" />
-                            <path d="m21 21-4.3-4.3" />
-                        </svg>
-                        <input placeholder="Im looking for...">
-                    </div>
-                    
-                    <div class="toolbar-right">
-                        <button class="btn">Export</button>
+
+        <div class="dashboard-summary">
+            <div class="summary-card">
+                <div class="summary-card-top">
+                    <span>Total Revenue</span>
+                    <div class="summary-icon revenue">
+                        <i class="fa-solid fa-wallet"></i>
                     </div>
                 </div>
-                
+                <h2>{{ App\Support\Currency::format("IDR", $totalRevenue, 0, ',', '.') }}</h2>
+                <div class="summary-footer">
+                    <span class="positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        0%
+                    </span>
+                    <span>vs previous period</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-card-top">
+                    <span>Gross Profit</span>
+                    <div class="summary-icon profit">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+                <h2>{{ App\Support\Currency::format("IDR", $totalGrossRevenue, 0, ',', '.') }}</h2>
+                <div class="summary-footer">
+                    <span class="positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        0%
+                    </span>
+                    <span>vs previous period</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-card-top">
+                    <span>Total Transactions</span>
+                    <div class="summary-icon transactions">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                </div>
+                <h2>{{ number_format($totalTransactions) }}</h2>
+                <div class="summary-footer">
+                    <span class="positive">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        0%
+                    </span>
+                    <span>vs previous period</span>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-card-top">
+                    <span>Active Cashiers</span>
+                    <div class="summary-icon cashiers">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+                <h2>{{ number_format($activeCashiers) }}</h2>
+                <div class="summary-footer">
+                    <span>Currently active</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-main-grid">
+            <div class="dashboard-panel revenue-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Revenue Overview</h3>
+                        <p>Revenue performance over the last 7 days</p>
+                    </div>
+                    <span class="panel-period">Last 7 Days</span>
+                </div>
+
+                <div class="revenue-chart">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Payment Methods</h3>
+                        <p>Transaction distribution</p>
+                    </div>
+                </div>
+
+                <div class="payment-chart-wrapper">
+                    <div class="payment-chart">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+                    <div class="payment-legend">
+                        <div>
+                            <span class="legend-dot cash"></span>
+                            <span>Cash</span>
+                            <strong>{{ $paymentPercentages['cash'] }}%</strong>
+                        </div>
+                        <div>
+                            <span class="legend-dot card"></span>
+                            <span>Card</span>
+                            <strong>{{ $paymentPercentages['card'] }}%</strong>
+                        </div>
+                        <div>
+                            <span class="legend-dot qris"></span>
+                            <span>QRIS</span>
+                            <strong>{{ $paymentPercentages['qris'] }}%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-secondary-grid">
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Best Selling Products</h3>
+                        <p>Top products by quantity sold</p>
+                    </div>
+                    <a href="{{ route('product.index') }}">View Products</a>
+                </div>
+
                 <div class="table-wrap">
-                    <table>
+                    <table class="dashboard-table">
                         <thead>
                             <tr>
-                                <th>ORDER ID</th>
-                                <th>CASHIER</th>
-                                <th>PAYMENT TYPE</th>
-                                <th class="num">AMOUNT</th>
-                                <th style="text-align: right">TANGGAL</th>
+                                <th>Product</th>
+                                <th>Sold</th>
+                                <th>Revenue</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>
-                                    <div class="order-id"><span class="dot"></span>#ORD-1024</div>
-                                </td>
-                                <td>
-                                    <div class="cashier">
-                                        <div class="avatar">A</div>Arif
-                                    </div>
-                                </td>
-                                <td><span class="badge cash"><span class="dot"></span>Cash</span></td>
-                                <td class="amount">Rp45.000</td>
-                                <td class="date-cell" style="text-align: right">23 Sep 2026 · 09:12</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-id"><span class="dot"></span>#ORD-1025</div>
-                                </td>
-                                <td>
-                                    <div class="cashier">
-                                        <div class="avatar">R</div>Rina
-                                    </div>
-                                </td>
-                                <td><span class="badge qr"><span class="dot"></span>Cashless</span></td>
-                                <td class="amount">Rp78.000</td>
-                                <td class="date-cell" style="text-align: right">23 Sep 2026 · 09:18</td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <div class="order-id"><span class="dot"></span>#ORD-1026</div>
-                                </td>
-                                <td>
-                                    <div class="cashier">
-                                        <div class="avatar">D</div>Dimas
-                                    </div>
-                                </td>
-                                <td><span class="badge card"><span class="dot"></span>Card</span></td>
-                                <td class="amount">Rp32.000</td>
-                                <td class="date-cell" style="text-align: right">23 Sep 2026 · 09:24</td>
-                            </tr>
+                            @forelse($bestSellingProducts as $product)
+                                <tr>
+                                    <td>{{ $product->name }}</td>
+                                    <td>{{ number_format($product->total_sold) }}</td>
+                                    <td>Rp {{ number_format($product->total_revenue, 0, ',', '.') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3" class="empty-state">
+                                        No product data available
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                 </div>
-                
-                <div class="footer">
-                    <span>Showing 3 dari 128</span>
-                    <div class="pagination">
-                        <button class="active">1</button>
-                        <button>2</button>
-                        <button>3</button>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Low Stock Alerts</h3>
+                        <p>Products that need restocking</p>
                     </div>
+                    <a href="{{ route('stock.index') }}">View Stocks</a>
+                </div>
+
+                <div class="low-stock-list">
+                    @forelse($lowStockItems as $item)
+                        <div class="low-stock-item">
+                            <div>
+                                <strong>{{ $item->ingredient->name }}</strong>
+                                <span>{{ $item->branch->name ?? 'Unknown Branch' }}</span>
+                            </div>
+                            <strong>{{ $item->stock }} left</strong>
+                        </div>
+                    @empty
+                        <div class="empty-state">
+                            <i class="fa-solid fa-box-open"></i>
+                            <span>No stock alerts</span>
+                        </div>
+                    @endforelse
                 </div>
             </div>
         </div>
+
+        <div class="dashboard-panel recent-transactions">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Latest completed transactions</p>
+                </div>
+                <a href="{{ route('order.index') }}">View All Orders</a>
+            </div>
+
+            <div class="table-wrap">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Cashier</th>
+                            <th>Payment</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($recentTransactions as $order)
+                            <tr>
+                                <td>{{ $order->normalized_id ?? $order->id }}</td>
+                                <td>{{ $order->cashier->name ?? 'Unknown' }}</td>
+                                <td>{{ strtoupper($order->payment_type) }}</td>
+                                <td>Rp {{ number_format($order->total, 0, ',', '.') }}</td>
+                                <td>{{ $order->created_at->format('d M Y, H:i') }}</td>
+                                <td>{{ ucfirst($order->payment_status) }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No transactions available
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </section>
+@endsection
+
+@section("script")
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const revenueCtx = document.getElementById('revenueChart');
+
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: @json($revenueLabels),
+                datasets: [{
+                    label: 'Revenue',
+                    data: @json($revenueValues),
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59,130,246,.12)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: '#3b82f6'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#171a21',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255,255,255,.1)',
+                        borderWidth: 1,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Rp ' + new Intl.NumberFormat('id-ID').format(context.raw);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#7f8a9a',
+                            callback: function(value) {
+                                return 'Rp ' + new Intl.NumberFormat('id-ID', {
+                                    notation: 'compact'
+                                }).format(value);
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(255,255,255,.06)',
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#7f8a9a'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        const paymentCtx = document.getElementById('paymentChart');
+
+        new Chart(paymentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Cash', 'Card', 'QRIS'],
+                datasets: [{
+                    data: @json(array_values($paymentMethods)),
+                    backgroundColor: ['#3b82f6', '#22c55e', '#a855f7'],
+                    borderWidth: 0,
+                    hoverOffset: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '72%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: '#171a21',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + ' transactions';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 @endsection

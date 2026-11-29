@@ -109,7 +109,7 @@ class OrderController extends Controller
         $order = new Order();
         $order->tenant_id = $user->tenant->id;
         $order->branch_id = $user->branch->id;
-        $order->cashier_id = $user->id;
+        $order->cashier_id = $request->cashier_id;
         $order->cust_name = $request->cust_name ?? "";
         $order->subtotal = 0;
         $order->total = 0;
