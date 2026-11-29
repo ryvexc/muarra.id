@@ -27,7 +27,7 @@ class Staff extends Authenticatable
     public const ID_NUMBER_LENGTH = 4;
 
     protected $table = "staffs";
-    protected $with = ["tenant", "branch"];
+    protected $with = ["tenant", "branch", "absensi"];
 
     protected function casts(): array
     {
@@ -50,5 +50,12 @@ class Staff extends Authenticatable
     public function branch()
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    public function absensi()
+    {
+        return $this->hasOne(AbsensiStaff::class, 'staff_id')
+            ->where('created_at', '>=', now()->subHours(8))
+            ->latestOfMany();
     }
 }

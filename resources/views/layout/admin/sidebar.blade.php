@@ -44,11 +44,18 @@
                     <span>Branches</span>
                 </a>
 
-                <a class="menu-item {{ request()->routeIs('staff.*') ? 'active' : '' }}"
+                <a class="menu-item {{ request()->routeIs('staff.index') ? 'active' : '' }}"
                     href="{{ route('staff.index') }}">
 
                     <i class="fa-solid fa-box"></i>
                     <span>Staff</span>
+                </a>
+
+                <a class="menu-item {{ request()->routeIs('staff.absensi.*') ? 'active' : '' }}"
+                    href="{{ route('staff.absensi.index') }}">
+
+                    <i class="fa-solid fa-box"></i>
+                    <span>Absensi</span>
                 </a>
             </div>
 

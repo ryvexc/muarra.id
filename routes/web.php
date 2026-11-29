@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AbsensiStaffController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\CategoryController;
@@ -38,6 +39,7 @@ Route::prefix("/branch")->middleware(AnyAuthentication::class)->group(function (
 
 Route::prefix("/staff")->middleware(AnyAuthentication::class)->group(function () {
   Route::get("/", [StaffController::class, 'index'])->name("staff.index");
+  Route::get("/absensi", [AbsensiStaffController::class, 'index'])->name("staff.absensi.index");
   Route::post("/", [StaffController::class, 'post'])->name("staff.post");
   Route::put("/{id}", [StaffController::class, 'edit'])->name("staff.edit");
   Route::delete("/{id}", [StaffController::class, 'delete'])->name("staff.delete");

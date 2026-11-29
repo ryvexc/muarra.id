@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\DiscountController;
 use App\Http\Controllers\Api\MidtransWebhookController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\StaffController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +38,11 @@ Route::prefix("v1")->group(function () {
         Route::post("/", [OrderController::class, "post"])->middleware("auth:sanctum");
         Route::post("/cancel/{id}", [OrderController::class, "cancelOrder"])->middleware("auth:sanctum");
         Route::get('/status/{id}', [OrderController::class, 'getStatus'])->middleware("auth:sanctum");
+    });
+
+    Route::prefix("staff")->group(function () {
+        Route::get("/", [StaffController::class, "index"])->middleware("auth:sanctum");
+        Route::post("/post-absen", [StaffController::class, "submitAbsen"])->middleware("auth:sanctum");
     });
 
     Route::post('midtrans/notification', [MidtransWebhookController::class, 'handle']);
