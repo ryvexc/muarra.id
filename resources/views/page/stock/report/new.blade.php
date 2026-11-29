@@ -97,7 +97,6 @@
                                                 class="table-input"
                                                 name="items[{{ $ingredient->id }}][outgoing_stock]"
                                                 placeholder="0"
-                                                min="0"
                                                 value="{{ $ingredient->outgoingStock }}"
                                                 hidden
                                             >
@@ -257,7 +256,7 @@
         }
 
         function recalculateRow(ingredientData, inputElements) {
-            let hasilPersediaanAkhir = ingredientData.opening_stock - parseInt(inputElements.penjualanInputElement.value || 0) + parseInt(inputElements.barangMasukInputElement.value || 0);
+            let hasilPersediaanAkhir = ingredientData.opening_stock + parseInt(inputElements.penjualanInputElement.value || 0) + parseInt(inputElements.barangMasukInputElement.value || 0);
             let hasilSelisih = (parseInt(inputElements.opnameInputElement.value || 0) - hasilPersediaanAkhir) || 0
             let hasilSelisihHarga = hasilSelisih * ingredientData.harga_satuan
 

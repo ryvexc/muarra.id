@@ -39,32 +39,52 @@ class StockOpnameController extends Controller
     {
         $ingredients = Ingredient::whereNull("deleted_at")->get();
 
-        $latest_opening_stock_report = StockReportItem::select(
-            'ingredient_id',
-            'actual_stock'
-        )
-            ->whereIn('id', function ($query) {
-                $query->selectRaw('MAX(id)')
-                    ->from('stock_report_items')
-                    ->groupBy('ingredient_id');
+        $latest_opening_stock_report = StockReportItem::query()
+            ->join('stock_reports', 'stock_reports.id', '=', 'stock_report_items.stock_report_id')
+            ->where('stock_reports.tenant_id', currentUser()->tenant_id)
+            ->where('stock_reports.branch_id', currentUser()->branch_id)
+            ->whereIn('stock_report_items.id', function ($query) {
+                $query->selectRaw('MAX(sri.id)')
+                    ->from('stock_report_items as sri')
+                    ->join('stock_reports as sr', 'sr.id', '=', 'sri.stock_report_id')
+                    ->where('sr.tenant_id', currentUser()->tenant_id)
+                    ->where('sr.branch_id', currentUser()->branch_id)
+                    ->groupBy('sri.ingredient_id');
             })
-            ->pluck('actual_stock', 'ingredient_id');
+            ->pluck(
+                'stock_report_items.actual_stock',
+                'stock_report_items.ingredient_id'
+            );
 
         $ingredients->transform(function ($ingredient) use ($latest_opening_stock_report) {
+            $user = currentUser();
 
             if ($latest_opening_stock_report->has($ingredient->id)) {
-                // Sudah pernah opname
                 $ingredient->opening_stock =
                     $latest_opening_stock_report[$ingredient->id];
             } else {
-                // Belum pernah opname
-                $supply = Supply::where(
-                    'ingredient_id',
-                    $ingredient->id
-                )->sum('quantity');
+                $inventory = Inventory::where('tenant_id', $user->tenant_id)
+                    ->where('branch_id', $user->branch_id)
+                    ->where('ingredient_id', $ingredient->id)
+                    ->first();
 
-                $ingredient->opening_stock =
-                    $ingredient->inventory->where("branch_id", currentUser()->branch->id)->first()->stock - $supply;
+                $currentStock = $inventory?->stock ?? 0;
+
+                $supply = Supply::where('tenant_id', $user->tenant_id)
+                    ->where('branch_id', $user->branch_id)
+                    ->where('ingredient_id', $ingredient->id)
+                    ->whereNull('stock_report_id')
+                    ->sum('quantity');
+
+                $outgoing = InventoryHistory::where('tenant_id', $user->tenant_id)
+                    ->where('branch_id', $user->branch_id)
+                    ->where('ingredient_id', $ingredient->id)
+                    ->where('type', 'out')
+                    ->where('reference_type', 'order')
+                    ->whereNull('stock_report_id')
+                    ->sum('quantity');
+
+                $ingredient->opening_stock = ($currentStock - ($supply + $outgoing));
             }
 
             return $ingredient;

@@ -41,17 +41,25 @@ class Ingredient extends Model
 
     public function getSupplyInAttribute(): int
     {
+        $user = currentUser();
+
         return $this->supplies()
-            ->whereNull("stock_report_id")
-            ->sum("quantity"); // ganti "quantity" kalau nama kolom qty lu beda
+            ->where('tenant_id', $user->tenant_id)
+            ->where('branch_id', $user->branch_id)
+            ->whereNull('stock_report_id')
+            ->sum('quantity');
     }
 
     public function getOutgoingStockAttribute(): int
     {
+        $user = currentUser();
+
         return $this->inventoryHistory()
+            ->where("tenant_id", $user->tenant_id)
+            ->where("branch_id", $user->branch_id)
             ->where("type", "out")
             ->where("reference_type", "order")
             ->whereNull("stock_report_id")
-            ->sum("quantity"); // ganti "quantity" kalau nama kolom qty lu beda
+            ->sum("quantity");
     }
 }

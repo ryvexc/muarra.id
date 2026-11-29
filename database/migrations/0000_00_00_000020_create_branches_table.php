@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('branches', function (Blueprint $table) {
             $table->id();
             $table->foreignId("tenant_id")->nullable()->references("id")->on("tenants")->onDelete("SET NULL");
-            $table->foreignId("manager_id")->nullable()->references("id")->on("users")->onDelete("SET NULL");
+            $table->foreignId("manager_id")->nullable()->references("id")->on("staffs")->onDelete("SET NULL");
             $table->string("name");
             $table->string("address");
             $table->timestamp("deleted_at")->nullable();
