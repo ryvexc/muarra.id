@@ -4,14 +4,14 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Stock Reports</h1>
-                <p>Manage your stocks.</p>
+                <h1>{{ lang("Stock Reports") }}</h1>
+                <p>{{ lang("Manage your stock report.") }}</p>
             </div>
             
             @if (currentUser()->role->id == 3)
                 <a class="btn-primary" href="{{ route('stock-report.new') }}">
                     <i class="fa-solid fa-plus"></i>
-                    New Report
+                    {{ lang("New Report") }}
                 </a>
             @endif
         </div>
@@ -23,7 +23,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -36,25 +36,25 @@
                         <thead>
                             <tr>
                                 <th rowspan="2">ID</th>
-                                <th rowspan="2">STAFF</th>
-                                <th rowspan="2">BRANCH</th>
+                                <th rowspan="2">{{ lang("STAFF") }}</th>
+                                <th rowspan="2">{{ lang("BRANCH") }}</th>
 
-                                <th colspan="2">STOCK SURPLUS</th>
-                                <th colspan="2">STOCK SHORTAGE</th>
+                                <th colspan="2">{{ lang("STOCK SURPLUS") }}</th>
+                                <th colspan="2">{{ lang("STOCK SHORTAGE") }}</th>
 
-                                <th rowspan="2">STOCK MATCHED</th>
+                                <th rowspan="2">{{ lang("STOCK MATCHED") }}</th>
                                 <th rowspan="2">STATUS</th>
                                 <th rowspan="2">DIBUAT PUKUL</th>
                                 <th rowspan="2">TANGGAL</th>
-                                <th rowspan="2">ACTIONS</th>
+                                <th rowspan="2">{{ lang("ACTIONS") }}</th>
                             </tr>
 
                             <tr>
-                                <th style="text-align: center">COUNT</th>
-                                <th style="text-align: right">VALUE</th>
+                                <th style="text-align: center">{{ lang("COUNT") }}</th>
+                                <th style="text-align: right">{{ lang("VALUE") }}</th>
 
-                                <th style="text-align: center">COUNT</th>
-                                <th style="text-align: right">VALUE</th>
+                                <th style="text-align: center">{{ lang("COUNT") }}</th>
+                                <th style="text-align: right">{{ lang("VALUE") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -64,7 +64,7 @@
                                         <div class="date-label">
                                             <i class="fa-solid fa-calendar"></i>
                                             {{ \Carbon\Carbon::parse($date)->translatedFormat('d F Y') }}
-                                            <span>({{ $reports->count() }} Reports)</span>
+                                            <span>({{ $reports->count() }} {{ lang("Reports") }})</span>
                                         </div>
                                     </td>
                                 </tr>

@@ -4,15 +4,15 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Inventory Histories</h1>
-                <p>All inventory movements are logged here.</p>
+                <h1>{{ lang("Inventory Histories") }}</h1>
+                <p>{{ lang("All inventory movements are logged here.") }}</p>
             </div>
         </div>
         <div>
             <div style="display: flex; justify-content: space-between; width: 100%">
                 <div style="display: inline-flex; gap:16px; margin-bottom: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Per Page</label>
+                        <label>{{ lang("Per Page") }}</label>
                         <select name="per_page" required
                             onchange="filter(this)"
                         >
@@ -23,11 +23,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Branch</label>
+                        <label>{{ lang("Branch") }}</label>
                         <select name="branch_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($branches as $branch)
                                 <option value="{{ $branch->id }}" @selected(request('branch_id') == $branch->id)>{{ $branch->name }}</option>
@@ -36,11 +36,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Item</label>
+                        <label>{{ lang("Ingredient") }}</label>
                         <select name="ingredient_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($ingredients as $item)
                                 <option value="{{ $item->id }}" @selected(request('ingredient_id') == $item->id)>{{ $item->name }}</option>
@@ -49,11 +49,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Item</label>
+                        <label>{{ lang("Type") }}</label>
                         <select name="type" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach (["out", "in", "adjustment"] as $type)
                                 <option value="{{ $type }}" @selected(request('type') == $type)>{{ $type }}</option>
@@ -64,7 +64,7 @@
 
                 <div style="display: inline-flex; gap: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>From</label>
+                        <label>{{ lang("From") }}</label>
                         <input
                             type="date"
                             name="start_date"
@@ -74,7 +74,7 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>To</label>
+                        <label>{{ lang("To") }}</label>
                         <input
                             type="date"
                             name="end_date"
@@ -92,7 +92,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -107,17 +107,17 @@
                         <thead>
                             <tr>
                                 <th style="width: 0;">ID</th>
-                                <th style="width: 0;">BRANCH</th>
+                                <th style="width: 0;">{{ lang("BRANCH") }}</th>
                                 <th style="width: 0;">ID BARANG</th>
                                 <th style="width: 0;">NAMA BARANG</th>
-                                <th style="width: 0;">TYPE</th>
+                                <th style="width: 0;">{{ lang("TYPE") }}</th>
                                 <th style="width: 0;">QTY.</th>
                                 <th style="width: 0;">S. BEFORE</th>
                                 <th style="width: 0;">S. AFTER</th>
                                 <th style="width: 0;">REF. - ID</th>
-                                <th style="width: 0;">CREATED BY</th>
-                                <th>DESCRIPTION</th>
-                                <th style="width: 0; text-align: right">CREATED AT</th>
+                                <th style="width: 0;">{{ lang("CREATED BY") }}</th>
+                                <th>{{ lang("DESCRIPTION") }}</th>
+                                <th style="width: 0; text-align: right">{{ lang("CREATED AT") }}</th>
                             </tr>
                         </thead>
                         <tbody>

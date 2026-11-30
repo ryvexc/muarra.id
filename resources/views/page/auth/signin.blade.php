@@ -153,8 +153,8 @@
     
     <!-- Header -->
     <div class="mb-8">
-      <h1 class="text-2xl font-bold tracking-tight mb-2" style="color: var(--text-primary);">Welcome Back</h1>
-      <p class="text-sm" style="color: var(--text-secondary);">Please enter your details to sign in</p>
+      <h1 class="text-2xl font-bold tracking-tight mb-2" style="color: var(--text-primary);">{{ lang("Welcome Back") }}</h1>
+      <p class="text-sm" style="color: var(--text-secondary);">{{ lang("Please enter your details to sign in.") }}</p>
     </div>
 
     <!-- Form -->
@@ -164,7 +164,7 @@
       <!-- Email Field -->
       <div>
         <label for="email" class="block text-xs font-medium uppercase tracking-wider mb-2" style="color: var(--text-secondary);">
-          Email Address
+          Email
         </label>
         <div class="relative">
           <input 
@@ -185,10 +185,10 @@
       <div>
         <div class="flex items-center justify-between mb-2">
           <label for="password" class="block text-xs font-medium uppercase tracking-wider" style="color: var(--text-secondary);">
-            Password
+            {{ lang("Password") }}
           </label>
           <a href="#" class="text-xs font-medium hover:underline transition-colors" style="color: var(--primary);">
-            Forgot password?
+            {{ lang("Forgot password?") }}
           </a>
         </div>
         <div class="relative">
@@ -220,13 +220,13 @@
       <div class="flex items-center">
         <label class="flex items-center gap-3 cursor-pointer select-none">
           <input type="checkbox" name="remember" class="custom-checkbox">
-          <span class="text-xs font-medium" style="color: var(--text-secondary);">Remember me for 30 days</span>
+          <span class="text-xs font-medium" style="color: var(--text-secondary);">{{ lang("Remember me for 30 days") }}</span>
         </label>
       </div>
 
       <!-- Submit Button -->
       <button type="submit" class="w-full py-3.5 px-4 rounded-xl font-semibold text-sm btn-primary flex items-center justify-center gap-2">
-        <span>Sign In</span>
+        <span>{{ lang("Sign In") }}</span>
         <i class="fa-solid fa-arrow-right text-xs"></i>
       </button>
 
@@ -256,8 +256,8 @@
 
     <!-- Footer link -->
     <div class="mt-8 text-center text-xs" style="color: var(--text-secondary);">
-      Don't have an account? 
-      <a href="#" class="font-semibold hover:underline" style="color: var(--primary);">Sign up now</a>
+      {{ lang("Don't have an account?") }}
+      <a href="#" class="font-semibold hover:underline" style="color: var(--primary);">{{ lang("Sign up now") }}</a>
     </div>
 
   </div>

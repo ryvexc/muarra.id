@@ -16,14 +16,14 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Ingredients/Stocks</h1>
-                <p>Manage your ingredients/stocks.</p>
+                <h1>{{ lang("Ingredient & Stocks") }}</h1>
+                <p>{{ lang("Manage your ingredient & stocks.") }}</p>
             </div>
             
             @if (currentUser()->role->id <= 2)
                 <button class="btn-primary open-modal" data-modal="addModal">
                     <i class="fa-solid fa-plus"></i>
-                    New Ingredient
+                    {{ lang("New Ingredient") }}
                 </button>
             @endif
         </div>
@@ -31,7 +31,7 @@
             <div style="display: flex; justify-content: space-between; width: 100%">
                 <div style="display: inline-flex; gap:16px; margin-bottom: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Per Page</label>
+                        <label>{{ lang("Per Page") }}</label>
                         <select name="per_page" required
                             onchange="filter(this)"
                         >
@@ -42,11 +42,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Branch</label>
+                        <label>{{ lang("Branch") }}</label>
                         <select name="branch_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($branches as $branch)
                                 <option value="{{ $branch->id }}" @selected(request('branch_id') == $branch->id)>{{ $branch->name }}</option>
@@ -57,7 +57,7 @@
 
                 <div style="display: inline-flex; gap: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>From</label>
+                        <label>{{ lang("From") }}</label>
                         <input
                             type="date"
                             name="start_date"
@@ -67,7 +67,7 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>To</label>
+                        <label>{{ lang("To") }}</label>
                         <input
                             type="date"
                             name="end_date"
@@ -85,7 +85,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -100,14 +100,14 @@
                         <thead>
                             <tr>
                                 <th style="width: 0;">ID</th>
-                                <th style="width: 0;">NAMA BARANG</th>
-                                <th style="width: 0;">STOK</th>
-                                <th style="width: 0;">SATUAN</th>
-                                <th style="">HARGA SATUAN</th>
-                                <th style="width: 0;">UPDATED AT</th>
-                                <th style="width: 0;">CREATED AT</th>
+                                <th style="width: 0;">{{ lang("NAMA BARANG") }}</th>
+                                <th style="width: 0;">{{ lang("STOK") }}</th>
+                                <th style="width: 0;">{{ lang("SATUAN") }}</th>
+                                <th style="">{{ lang("HARGA SATUAN") }}</th>
+                                <th style="width: 0;">{{ lang("UPDATED AT") }}</th>
+                                <th style="width: 0;">{{ lang("CREATED AT") }}</th>
                                 @if (currentUser()->role->id <= 2)
-                                    <th style="width: 0; text-align: right">ACTIONS</th>
+                                    <th style="width: 0; text-align: right">{{ lang("ACTIONS") }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -129,7 +129,7 @@
                                                 (+{{ $inventory->supply_in }})
 
                                                 <span class="tooltip-box">
-                                                    Added from supplies
+                                                    {{ lang("Added from supplies") }}
                                                 </span>
                                             </span>
                                         @endif
@@ -142,7 +142,7 @@
                                                 (-{{ $inventory->outgoingStock }})
 
                                                 <span class="tooltip-box">
-                                                    Reduced by outgoing
+                                                    {{ lang("Reduced by outgoing") }}
                                                 </span>
                                             </span>
                                         @endif
@@ -185,7 +185,7 @@
                                                 (+{{ $ingredient->supplies->whereNull("stock_report_id")->sum("quantity") }})
 
                                                 <span class="tooltip-box">
-                                                    Added from supplies
+                                                    {{ lang("Added from supplies") }}
                                                 </span>
                                             </span>
                                         @endif
@@ -198,7 +198,7 @@
                                                 (-{{ $ingredient->outgoingStock }})
 
                                                 <span class="tooltip-box">
-                                                    Reduced by outgoing
+                                                    {{ lang("Reduced by outgoing") }}
                                                 </span>
                                             </span>
                                         @endif
@@ -221,7 +221,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ lang("No data.") }}</td>
                                 </tr>
                             @endforelse @endif
                         </tbody>
@@ -243,8 +243,8 @@
                             <i class="fa-solid fa-box"></i>
                         </div>
                         <div>
-                            <h2>New Ingredient</h2>
-                            <p>Add a new stock item.</p>
+                            <h2>{{ lang("New Ingredient") }}</h2>
+                            <p>{{ lang("Add a new stock item.") }}</p>
                         </div>
                     </div>
 
@@ -257,20 +257,20 @@
                     @csrf
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Ingredient Name</label>
+                            <label>{{ lang("Ingredient Name") }}</label>
                             <input type="text" placeholder="Example: Sugar" name="name" required>
                         </div>
 
                         <div style="display: flex; gap: 20px">
                             <div class="form-group" style="width: 100%">
-                                <label>Harga Satuan</label>
+                                <label>{{ lang("Harga Satuan") }}</label>
                                 <input type="text" inputmode="numeric" class="currency-input" placeholder="0" name="harga_satuan" required>
                             </div>
 
                             <div class="form-group" style="width: 100%">
-                                <label>Unit of Measurement</label>
+                                <label>{{ lang("Unit of Measurement") }}</label>
                                 <select name="unit_of_measurement_id" required>
-                                    <option value="" selected disabled>-- Select Unit --</option>
+                                    <option value="" selected disabled>{{lang("-- Select Unit --")}}</option>
     
                                     @foreach ($units as $unit)
                                         <option value="{{ $unit->id }}">{{ $unit->symbol }} ({{ $unit->name }})</option>
@@ -281,10 +281,10 @@
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn-secondary modal-close" type="button">Cancel</button>
+                        <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                         <button class="btn-primary" type="submit">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            Save
+                            {{ lang("Save") }}
                         </button>
                     </div>
                 </form>
@@ -301,8 +301,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Edit Ingredient/Stock</h2>
-                                <p>Edit #{{ $inventory->ingredient->normalizedId() }}.</p>
+                                <h2>{{ lang("Edit Ingredient/Stock") }}</h2>
+                                <p>{{ lang("Edit") }} #{{ $inventory->ingredient->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -316,16 +316,16 @@
                         @method("PUT")
                         <div class="modal-body">
                             <div class="form-group">
-                                <label>Ingredient Name</label>
+                                <label>{{ lang("Ingredient Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $inventory->ingredient->name }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Save
+                                {{ lang("Save") }}
                             </button>
                         </div>
                     </form>
@@ -341,8 +341,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete Ingredient/Stock</h2>
-                                <p>Delete #{{ $inventory->ingredient->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete Ingredient/Stock") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $inventory->ingredient->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -356,31 +356,31 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this Stock/Ingredients?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this Stock/Ingredients?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
+                                    <span class="label">{{ lang("Name") }}</span>
                                     <span class="value">{{ $inventory->ingredient->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Current Total Stock</span>
+                                    <span class="label">{{ lang("Current Total Stock") }}</span>
                                     <span class="value">{{ $inventory->stock }} {{ $inventory->ingredient->unit_of_measurement->symbol }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Unit</span>
+                                    <span class="label">{{ lang("Unit") }}</span>
                                     <span class="value">{{ $inventory->ingredient->unit_of_measurement->name }}</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{ lang("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>
@@ -396,8 +396,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Edit Ingredient/Stock</h2>
-                                <p>Edit #{{ $ingredient->normalizedId() }}.</p>
+                                <h2>{{ lang("Edit Ingredient/Stock") }}</h2>
+                                <p>{{ lang("Edit") }} #{{ $ingredient->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -411,7 +411,7 @@
                         @method("PUT")
                         <div class="modal-body">
                             <div class="form-group">
-                                <label>Ingredient Name</label>
+                                <label>{{ lang("Ingredient Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $ingredient->name }}">
                             </div>
                         </div>
@@ -420,7 +420,7 @@
                             <button class="btn-secondary modal-close" type="button">Cancel</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Save
+                                {{ lang("Save") }}
                             </button>
                         </div>
                     </form>
@@ -436,8 +436,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete Ingredient/Stock</h2>
-                                <p>Delete #{{ $ingredient->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete Ingredient/Stock") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $ingredient->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -451,31 +451,31 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this Stock/Ingredients?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this Stock/Ingredients?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
+                                    <span class="label">{{ lang("Name") }}</span>
                                     <span class="value">{{ $ingredient->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Current Total Stock</span>
+                                    <span class="label">{{ lang("Current Total Stock") }}</span>
                                     <span class="value">{{ $ingredient->inventory->sum("stock") }} {{ $ingredient->unit_of_measurement->symbol }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Unit</span>
+                                    <span class="label">{{ lang("Unit") }}</span>
                                     <span class="value">{{ $ingredient->unit_of_measurement->name }}</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{ lang("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>

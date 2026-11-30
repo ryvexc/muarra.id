@@ -4,20 +4,20 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Incoming Supplies</h1>
-                <p>Manage your ingredients/stocks.</p>
+                <h1>{{ lang("Incoming Supplies") }}</h1>
+                <p>{{ lang("Manage all your incoming supplies.") }}</p>
             </div>
             
             <button class="btn-primary open-modal" data-modal="addModal">
                 <i class="fa-solid fa-plus"></i>
-                New Supply
+                {{ lang("New Supply") }}
             </button>
         </div>
         <div>
             <div style="display: flex; justify-content: space-between; width: 100%">
                 <div style="display: inline-flex; gap:16px; margin-bottom: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Per Page</label>
+                        <label>{{ lang("Per Page") }}</label>
                         <select name="per_page" required
                             onchange="filter(this)"
                         >
@@ -28,11 +28,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label style="white-space: nowrap">Branch</label>
+                        <label style="white-space: nowrap">{{ lang("Branch") }}</label>
                         <select name="branch_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($branches as $branch)
                                 <option value="{{ $branch->id }}" @selected(request('branch_id') == $branch->id)>{{ $branch->name }}</option>
@@ -43,7 +43,7 @@
 
                 <div style="display: inline-flex; gap: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>From</label>
+                        <label>{{ lang("From") }}</label>
                         <input
                             type="date"
                             name="start_date"
@@ -53,7 +53,7 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>To</label>
+                        <label>{{ lang("To") }}</label>
                         <input
                             type="date"
                             name="end_date"
@@ -71,7 +71,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -88,8 +88,8 @@
                                 <th style="width: 0;">NAMA BARANG</th>
                                 <th style="width: 0;">JUMLAH</th>
                                 <th style="width: 0;">SATUAN</th>
-                                <th style="">BRANCH</th>
-                                <th style="width: 0; text-align: right">CREATED AT</th>
+                                <th style="">{{ lang("BRANCH") }}</th>
+                                <th style="width: 0; text-align: right">{{ lang("CREATED AT") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -102,7 +102,7 @@
                                     <td>
                                         {{ $supply->ingredient->name }}
                                         @if ($supply->ingredient->deleted_at)
-                                            <span style="color:#f87171">(DELETED)</span>
+                                            <span style="color:#f87171">({{ lang("DELETED") }})</span>
                                         @endif
                                     </td>
                                     <td style="text-align: right">{{ $supply->quantity }}</td>
@@ -112,7 +112,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ lang("No data.") }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -134,8 +134,8 @@
                             <i class="fa-solid fa-box"></i>
                         </div>
                         <div>
-                            <h2>New Supply</h2>
-                            <p>Supply your stock.</p>
+                            <h2>{{ lang("New Supply") }}</h2>
+                            <p>{{ lang("Supply your stock.") }}</p>
                         </div>
                     </div>
 
@@ -149,9 +149,9 @@
                     <div class="modal-body">
                         @if (currentUser()->role->id == 2)
                             <div class="form-group">
-                                <label>Branch</label>
+                                <label>{{ lang("Branch") }}</label>
                                 <select name="branch_id" required>
-                                    <option value="" selected disabled>-- SELECT BRANCH --</option>
+                                    <option value="" selected disabled>-- {{ lang("Select Branch") }} --</option>
 
                                     @foreach ($branches as $branch)
                                         <option value="{{ $branch->id }}">#{{ $branch->normalizedId() }} - {{ $branch->name }}</option>
@@ -163,7 +163,7 @@
                         <div class="form-group">
                             <label>Barang</label>
                             <select name="ingredient_id" required>
-                                <option value="" selected disabled>-- SELECT ITEM --</option>
+                                <option value="" selected disabled>-- {{ lang("Select Ingredient") }} --</option>
 
                                 @foreach ($ingredients as $ingredient)
                                     <option value="{{ $ingredient->id }}">#{{ $ingredient->normalizedId() }} - {{ $ingredient->name }}</option>
@@ -172,16 +172,16 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Quantity</label>
+                            <label>{{ lang("Quantity") }}</label>
                             <input type="number" placeholder="0" name="quantity" required>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn-secondary modal-close" type="button">Cancel</button>
+                        <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                         <button class="btn-primary" type="submit">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            Save
+                            {{ lang("Save") }}
                         </button>
                     </div>
                 </form>

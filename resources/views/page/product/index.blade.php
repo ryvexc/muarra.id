@@ -4,14 +4,14 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Products</h1>
-                <p>Manage all products in one place.</p>
+                <h1>{{ lang("Products") }}</h1>
+                <p>{{ lang("Manage all products in one place.") }}</p>
             </div>
             
             @if (currentUser()->role->id == 2)
                 <a class="btn-primary" href="{{ route('product.create') }}">
                     <i class="fa-solid fa-plus"></i>
-                    New Product
+                    {{ lang("New Product") }}
                 </a>
             @endif
         </div>
@@ -19,7 +19,7 @@
             <div style="display: flex; justify-content: space-between; width: 100%">
                 <div style="display: inline-flex; gap:16px; margin-bottom: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>Per Page</label>
+                        <label>{{ lang("Per Page") }}</label>
                         <select name="per_page" required
                             onchange="filter(this)"
                         >
@@ -30,11 +30,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label style="white-space: nowrap">Category</label>
+                        <label style="white-space: nowrap">{{ lang("Category") }}</label>
                         <select name="category_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected(request('category_id') == $category->id)>{{ $category->name }}</option>
@@ -43,11 +43,11 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label style="white-space: nowrap">Subcategory</label>
+                        <label style="white-space: nowrap">{{ lang("Subcategory") }}</label>
                         <select name="subcategory_id" required
                             onchange="filter(this)"
                         >
-                            <option value="" selected>All</option>
+                            <option value="" selected>{{ lang("All") }}</option>
 
                             @foreach ($subcategories as $subcategory)
                                 <option value="{{ $subcategory->id }}" @selected(request('subcategory_id') == $subcategory->id)>{{ $subcategory->name }}</option>
@@ -58,7 +58,7 @@
 
                 <div style="display: inline-flex; gap: 20px;">
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>From</label>
+                        <label>{{ lang("From") }}</label>
                         <input
                             type="date"
                             name="start_date"
@@ -68,7 +68,7 @@
                     </div>
 
                     <div class="form-group form-group-compact" style="width: 100%">
-                        <label>To</label>
+                        <label>{{ lang("To") }}</label>
                         <input
                             type="date"
                             name="end_date"
@@ -86,7 +86,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -100,16 +100,16 @@
                     <table>
                         <thead>
                             <tr>
-                                <th style="width: 0;">PRODUCT ID</th>
-                                <th style="width: 0;">NAME</th>
-                                <th style="width: 0;">CATEGORY</th>
-                                <th style="width: 0;">SUBCATEGORY</th>
-                                <th style="width: 0;">HARGA JUAL</th>
+                                <th style="width: 0;">{{ lang("PRODUCT ID") }}</th>
+                                <th style="width: 0;">{{ lang("NAME") }}</th>
+                                <th style="width: 0;">{{ lang("CATEGORY") }}</th>
+                                <th style="width: 0;">{{ LANG("SUBCATEGORY") }}</th>
+                                <th style="width: 0;">{{ LANG("HARGA JUAL") }}</th>
                                 <th>HARGA MODAL</th>
-                                <th style="width: 0;">UPDATED AT</th>
-                                <th style="width: 0;">DELETED AT</th>
+                                <th style="width: 0;">{{ LANG("UPDATED AT") }}</th>
+                                <th style="width: 0;">{{ LANG("CREATED AT") }}</th>
                                 @if (currentUser()->role->id <= 2)
-                                    <th style="width: 0; text-align: right">ACTION</th>
+                                    <th style="width: 0; text-align: right">{{ lang("ACTION") }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -140,7 +140,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ LANG("No data.") }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -163,8 +163,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete Product</h2>
-                                <p>Delete #{{ $product->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete Product") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $product->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -178,41 +178,41 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this Product?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this Product?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
+                                    <span class="label">{{ lang("Name") }}</span>
                                     <span class="value">{{ $product->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Category</span>
+                                    <span class="label">{{ lang("Category") }}</span>
                                     <span class="value">{{ $product->category->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Subcategory</span>
+                                    <span class="label">{{ lang("Subcategory") }}</span>
                                     <span class="value">{{ $product->subcategory->name ?? "-" }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Last Updated</span>
+                                    <span class="label">{{ lang("Last Updated") }}</span>
                                     <span class="value">{{ $product->updated_at }}</span>
                                 </li>
 
                                 <li>
-                                    <span class="label">Created At</span>
+                                    <span class="label">{{ lang("Created At") }}</span>
                                     <span class="value">{{ $product->created_at }}</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{ lang("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>

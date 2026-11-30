@@ -8,14 +8,14 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Discounts</h1>
-                <p>Manage your active discounts.</p>
+                <h1>{{ lang("Discounts") }}</h1>
+                <p>{{ lang("Manage your active discounts.") }}</p>
             </div>
             
             @if (currentUser()->role->id == 2)
                 <button class="btn-primary open-modal" data-modal="addModal">
                     <i class="fa-solid fa-plus"></i>
-                    New Discount
+                    {{ lang("New Discount") }}
                 </button>
             @endif
         </div>
@@ -27,7 +27,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -39,15 +39,15 @@
                     <table>
                         <thead>
                             <tr>
-                                <th style="width: 0;">DISCOUNT ID</th>
-                                <th style="width: 0;">NAMA DISKON</th>
-                                <th style="width: 0;">VALUE</th>
-                                <th style="width: 0;">EXPIRY DATE</th>
-                                <th style="">DESCRIPTION</th>
-                                <th style="width: 0;">UPDATED AT</th>
-                                <th style="width: 0;">CREATED AT</th>
+                                <th style="width: 0;">{{ lang("DISCOUNT ID") }}</th>
+                                <th style="width: 0;">{{ lang("NAMA DISKON") }}</th>
+                                <th style="width: 0;">{{ lang("VALUE") }}</th>
+                                <th style="width: 0;">{{ lang("EXPIRY DATE") }}</th>
+                                <th style="">{{ lang("DESCRIPTION") }}</th>
+                                <th style="width: 0;">{{ lang("UPDATED AT") }}</th>
+                                <th style="width: 0;">{{ lang("CREATED AT") }}</th>
                                 @if (currentUser()->role->id <= 2)
-                                    <th style="width: 0; text-align: right">ACTIONS</th>
+                                    <th style="width: 0; text-align: right">{{ lang("ACTIONS") }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -81,7 +81,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ lang("No data.") }}</td>
                                 </tr>
                             @endforelse
 
@@ -90,7 +90,7 @@
                                     <td colspan="12">
                                         <div class="date-label">
                                             <i class="fa-solid fa-calendar"></i>
-                                            Expired
+                                            {{ lang("Expired") }}
                                             <span>({{ $discounts->where("expiry_date", "<", Carbon::now())->count() }} Discounts)</span>
                                         </div>
                                     </td>
@@ -142,8 +142,8 @@
                             <i class="fa-solid fa-box"></i>
                         </div>
                         <div>
-                            <h2>New Discount</h2>
-                            <p>Add a new discount.</p>
+                            <h2>{{ lang("New Discount") }}</h2>
+                            <p>{{ lang("Add a new discount.") }}</p>
                         </div>
                     </div>
 
@@ -156,42 +156,42 @@
                     @csrf
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Discount Name/Code</label>
+                            <label>{{ lang("Discount Name/Code") }}</label>
                             <input type="text" placeholder="Example: DISCOUNT123" name="name" required>
                         </div>
 
                         <div style="display: flex; gap: 20px">
                             <div class="form-group" style="width: 100%">
-                                <label>Value</label>
+                                <label>{{ lang("Value") }}</label>
                                 <input type="text" inputmode="numeric" class="currency-input" placeholder="0" name="value" required>
                             </div>
 
                             <div class="form-group" style="width: 100%">
-                                <label>Type</label>
+                                <label>{{ lang("Type") }}</label>
                                 <select name="type" required>
-                                    <option value="" selected disabled>-- Select Type --</option>
-                                    <option value="percentage">Percentage</option>
-                                    <option value="amount">Amount</option>
+                                    <option value="" selected disabled>-- {{ lang("Select Type") }} --</option>
+                                    <option value="percentage">{{ lang("Percentage") }}</option>
+                                    <option value="amount">{{ lang("Amount") }}</option>
                                 </select>
                             </div>
                         </div>
                         
                         <div class="form-group">
-                            <label>Expiry Date</label>
+                            <label>{{ lang("Expiry Date") }}</label>
                             <input type="datetime-local" placeholder="0" name="expiry_date">
                         </div>
 
                         <div class="form-group">
-                            <label>Description</label>
+                            <label>{{ lang("Description") }}</label>
                             <textarea type="text" name="description"></textarea>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn-secondary modal-close" type="button">Cancel</button>
+                        <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                         <button class="btn-primary" type="submit">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            Save
+                            {{ lang("Save") }}
                         </button>
                     </div>
                 </form>
@@ -208,8 +208,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Edit Discount</h2>
-                                <p>Edit #{{ $discount->normalizedId() }}.</p>
+                                <h2>{{ lang("Edit Discount") }}</h2>
+                                <p>{{ lang("Edit") }} #{{ $discount->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -223,42 +223,42 @@
                         @method("PUT")
                         <div class="modal-body">
                             <div class="form-group">
-                                <label>Discount Name/Code</label>
+                                <label>{{ lang("Discount Name/Code") }}</label>
                                 <input type="text" placeholder="Example: DISCOUNT123" name="name" value="{{ $discount->name }}" required>
                             </div>
 
                             <div style="display: flex; gap: 20px">
                                 <div class="form-group" style="width: 100%">
-                                    <label>Value</label>
+                                    <label>{{ lang("Value") }}</label>
                                     <input type="text" inputmode="numeric" class="currency-input" placeholder="0" name="value" value="{{ $discount->value }}" required>
                                 </div>
 
                                 <div class="form-group" style="width: 100%">
-                                    <label>Type</label>
+                                    <label>{{ lang("Type") }}</label>
                                     <select name="type" required>
-                                        <option value="" selected disabled>-- Select Type --</option>
-                                        <option value="percentage" @selected($discount->type == "percentage")>Percentage</option>
-                                        <option value="amount" @selected($discount->type == "amount")>Amount</option>
+                                        <option value="" selected disabled>-- {{ lang("Select Type") }} --</option>
+                                        <option value="percentage" @selected($discount->type == "percentage")>{{ lang("Percentage") }}</option>
+                                        <option value="amount" @selected($discount->type == "amount")>{{ lang("Amount") }}</option>
                                     </select>
                                 </div>
                             </div>
                             
                             <div class="form-group">
-                                <label>Expiry Date</label>
+                                <label>{{ lang("Expiry Date") }}</label>
                                 <input type="datetime-local" placeholder="0" name="expiry_date" value="{{ $discount->expiry_date }}">
                             </div>
 
                             <div class="form-group">
-                                <label>Description</label>
+                                <label>{{ lang("Description") }}</label>
                                 <textarea type="text" name="description">{{ $discount->description }}</textarea>
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Save
+                                {{ lang("Save") }}
                             </button>
                         </div>
                     </form>
@@ -274,8 +274,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete Ingredient/Stock</h2>
-                                <p>Delete #{{ $discount->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete Ingredient/Stock") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $discount->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -289,36 +289,36 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this Stock/Ingredients?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this Stock/Ingredients?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
-                                    <span class="value">Sugar</span>
+                                    <span class="label">{{ lang("Name") }}</span>
+                                    <span class="value">{{ lang("Sugar") }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Current Stock</span>
-                                    <span class="value">32 Gr</span>
+                                    <span class="label">{{ lang("Current Stock") }}</span>
+                                    <span class="value">{{ lang("32 Gr") }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Unit</span>
-                                    <span class="value">Gram</span>
+                                    <span class="label">{{ lang("Unit") }}</span>
+                                    <span class="value">{{ lang("Gram") }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Last Updated</span>
+                                    <span class="label">{{ lang("Last Updated") }}</span>
                                     <span class="value">26 Sep 2026 · 09:35</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{lang("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>

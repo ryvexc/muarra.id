@@ -4,14 +4,14 @@
     <section>
         <div class="page-header">
             <div>
-                <h1>Categories</h1>
-                <p>Manage all categories in one place.</p>
+                <h1>{{ lang("Categories") }}</h1>
+                <p>{{ lang("Manage all categories in one place.") }}</p>
             </div>
             
             @if (currentUser()->role->id == 2)
                 <button class="btn-primary open-modal" data-modal="addCategoryModal">
                     <i class="fa-solid fa-plus"></i>
-                    New Category
+                    {{ lang("New Category") }}
                 </button>
             @endif
         </div>
@@ -23,7 +23,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -35,14 +35,14 @@
                     <table>
                         <thead>
                             <tr>
-                                <th style="width: 0;">CATEGORY ID</th>
-                                <th style="width: 0;">NAME</th>
-                                <th style="width: 0;">SUBCATEGORIES</th>
-                                <th>JML. PRODUK</th>
-                                <th style="width: 0;">UPDATED AT</th>
-                                <th style="width: 0">CREATED AT</th>
+                                <th style="width: 0;">{{ lang("CATEGORY ID") }}</th>
+                                <th style="width: 0;">{{ lang("NAME") }}</th>
+                                <th style="width: 0;">{{ lang("SUBCATEGORIES") }}</th>
+                                <th>{{ lang("JML. PRODUK") }}</th>
+                                <th style="width: 0;">{{ lang("UPDATED AT") }}</th>
+                                <th style="width: 0">{{ lang("CREATED AT") }}</th>
                                 @if (currentUser()->role->id <= 2)
-                                    <th style="text-align: right; width: 0">ACTIONS</th>
+                                    <th style="text-align: right; width: 0">{{ lang("ACTIONS") }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -81,7 +81,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ lang("No data.") }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -96,14 +96,14 @@
 
         <div class="page-header" style="margin-top: 28px">
             <div>
-                <h1>Subcategories</h1>
-                <p>Manage all categories in one place.</p>
+                <h1>{{ lang("Subcategories") }}</h1>
+                <p>{{ lang("Manage all categories in one place.") }}</p>
             </div>
             
             @if (currentUser()->role->id == 2)
                 <button class="btn-primary open-modal" data-modal="addSubcategoryModal">
                     <i class="fa-solid fa-plus"></i>
-                    New Subcategory
+                    {{ lang("New Subcategory") }}
                 </button>
             @endif
         </div>
@@ -115,7 +115,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="Im looking for...">
+                        <input placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     
                     <div class="toolbar-right">
@@ -127,13 +127,13 @@
                     <table>
                         <thead>
                             <tr>
-                                <th style="width: 0;">SUBCATEGORY ID</th>
-                                <th style="width: 0;">NAME</th>
-                                <th>JML. PRODUK</th>
-                                <th style="width: 0;">UPDATED AT</th>
-                                <th style="width: 0">CREATED AT</th>
+                                <th style="width: 0;">{{ lang("SUBCATEGORY ID") }}</th>
+                                <th style="width: 0;">{{ lang("NAME") }}</th>
+                                <th>{{ lang("JML. PRODUK") }}</th>
+                                <th style="width: 0;">{{ lang("UPDATED AT") }}</th>
+                                <th style="width: 0">{{ lang("CREATED AT") }}</th>
                                 @if (currentUser()->role->id <= 2)
-                                    <th style="text-align: right; width: 0">ACTIONS</th>
+                                    <th style="text-align: right; width: 0">{{ lang("ACTIONS") }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -161,7 +161,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colSpan="9999" class="date-cell" style="text-align: center">No data.</td>
+                                    <td colSpan="9999" class="date-cell" style="text-align: center">{{ lang("No data.") }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -221,8 +221,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Edit Category</h2>
-                                <p>Edit #{{ $category->normalizedId() }}.</p>
+                                <h2>{{ lang("Edit Category") }}</h2>
+                                <p>{{ lang("Edit") }} #{{ $category->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -236,16 +236,16 @@
                         @method("PUT")
                         <div class="modal-body">
                             <div class="form-group">
-                                <label>Category Name</label>
+                                <label>{{ lang("Category Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $category->name }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Save
+                                {{ lang("Save") }}
                             </button>
                         </div>
                     </form>
@@ -261,8 +261,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete Category</h2>
-                                <p>Delete #{{ $category->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete Category") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $category->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -276,21 +276,21 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this category?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this category?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
+                                    <span class="label">{{ lang("Name") }}</span>
                                     <span class="value">{{ $category->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Jml. Produk</span>
+                                    <span class="label">{{ lang("Jml. Produk") }}</span>
                                     <span class="value">0</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Subcategories</span>
+                                    <span class="label">{{ lang("Subcategories") }}</span>
                                     <span class="value">
                                         <ul>
                                             @foreach ($category->subCategories->where("deleted_at", NULL) as $subCategory)
@@ -301,22 +301,22 @@
                                 </li>
     
                                 <li>
-                                    <span class="label">Last Updated</span>
+                                    <span class="label">{{ lang("Last Updated") }}</span>
                                     <span class="value">{{ $category->updated_at }}</span>
                                 </li>
 
                                 <li>
-                                    <span class="label">Created At</span>
+                                    <span class="label">{{ lang("Created At") }}</span>
                                     <span class="value">{{ $category->created_at }}</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{ lang("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>
@@ -333,8 +333,8 @@
                             <i class="fa-solid fa-box"></i>
                         </div>
                         <div>
-                            <h2>New Subcategory</h2>
-                            <p>Add a new subcateogry.</p>
+                            <h2>{{ lang("New Subcategory") }}</h2>
+                            <p>{{ lang("Add a new subcateogry.") }}</p>
                         </div>
                     </div>
 
@@ -347,9 +347,9 @@
                     @csrf
                     <div class="modal-body">
                         <div class="form-group">
-                            <label>Category</label>
+                            <label>{{ lang("Category") }}</label>
                             <select name="product_category_id" required>
-                                <option value="" selected disabled>-- Select Category --</option>
+                                <option value="" selected disabled>-- {{ lang("Select Category") }} --</option>
                                 
                                 @foreach ($categories as $category)
                                     <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -358,16 +358,16 @@
                         </div>
                         
                         <div class="form-group">
-                            <label>Subcategory Name</label>
+                            <label>{{ lang("Subcategory Name") }}</label>
                             <input type="text" placeholder="Example: Sugar" name="name" required>
                         </div>
                     </div>
 
                     <div class="modal-footer">
-                        <button class="btn-secondary modal-close" type="button">Cancel</button>
+                        <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                         <button class="btn-primary" type="submit">
                             <i class="fa-solid fa-floppy-disk"></i>
-                            Save
+                            {{ lang("Save") }}
                         </button>
                     </div>
                 </form>
@@ -383,8 +383,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Edit Subcategory</h2>
-                                <p>Edit #{{ $subCategory->normalizedId() }}.</p>
+                                <h2>{{ lang("Edit Subcategory") }}</h2>
+                                <p>{{ lang("Edit") }} #{{ $subCategory->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -398,10 +398,10 @@
                         @method("PUT")
                         <div class="modal-body">
                             <div class="form-group">
-                                <label>Category</label>
+                                <label>{{ lang("Category") }}</label>
                                 <select name="product_category_id" required>
                                     @if ($subCategory->category->deleted_at)
-                                        <option value="{{ $subCategory->product_category_id }}" selected disabled>{{ $subCategory->category->name }} (DELETED)</option>
+                                        <option value="{{ $subCategory->product_category_id }}" selected disabled>{{ $subCategory->category->name }} ({{ lang("DELETED") }})</option>
                                     @endif
 
                                     @foreach ($categories as $category)
@@ -411,16 +411,16 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Subcategory Name</label>
+                                <label>{{ lang("Subcategory Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $subCategory->name }}">
                             </div>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Save
+                                {{ lang("Save") }}
                             </button>
                         </div>
                     </form>
@@ -436,8 +436,8 @@
                                 <i class="fa-solid fa-box"></i>
                             </div>
                             <div>
-                                <h2>Delete SubCategory</h2>
-                                <p>Delete #{{ $subCategory->normalizedId() }}.</p>
+                                <h2>{{ lang("Delete SubCategory") }}</h2>
+                                <p>{{ lang("Delete") }} #{{ $subCategory->normalizedId() }}.</p>
                             </div>
                         </div>
 
@@ -451,26 +451,26 @@
                         @method("DELETE")
 
                         <div style="padding: 16px">
-                            <p style="margin-bottom: 12px">Are you sure you wanna delete this category?</p>
+                            <p style="margin-bottom: 12px">{{ lang("Are you sure you wanna delete this category?") }}</p>
     
                             <ul class="info-list">
                                 <li>
-                                    <span class="label">Name</span>
+                                    <span class="label">{{ lang("Name") }}</span>
                                     <span class="value">{{ $subCategory->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Category</span>
+                                    <span class="label">{{ lang("Category") }}</span>
                                     <span class="value">{{ $subCategory->category->name }}</span>
                                 </li>
                             </ul>
                         </div>
 
                         <div class="modal-footer">
-                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-secondary modal-close" type="button">{{ lang("Cancel") }}</button>
                             <button class="btn-primary" type="submit">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                Yes, Delete it
+                                {{ ("Yes, Delete it") }}
                             </button>
                         </div>
                     </form>

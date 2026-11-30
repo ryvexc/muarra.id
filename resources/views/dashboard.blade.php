@@ -1,28 +1,18 @@
-
 @extends("layout.admin.main")
 
 @section("content")
     <section>
         <div class="page-header">
             <div>
-                <h1>Dashboard</h1>
-                <p>Here's what's happening with your business today.</p>
+                <h1>{{ lang("Dashboard") }}</h1>
+                <p>{{ lang("Here's what's happening with your business today.") }}</p>
             </div>
-
-            {{-- <div class="header-actions">
-                <select class="form-control" id="dashboardPeriod">
-                    <option value="today">Today</option>
-                    <option value="week">This Week</option>
-                    <option value="month" selected>This Month</option>
-                    <option value="year">This Year</option>
-                </select>
-            </div> --}}
         </div>
 
         <div class="dashboard-summary">
             <div class="summary-card">
                 <div class="summary-card-top">
-                    <span>Total Revenue</span>
+                    <span>{{ lang("Total Revenue") }}</span>
                     <div class="summary-icon revenue">
                         <i class="fa-solid fa-wallet"></i>
                     </div>
@@ -33,13 +23,13 @@
                         <i class="fa-solid fa-arrow-trend-up"></i>
                         0%
                     </span>
-                    <span>vs previous period</span>
+                    <span>{{ lang("vs previous period") }}</span>
                 </div>
             </div>
 
             <div class="summary-card">
                 <div class="summary-card-top">
-                    <span>Gross Profit</span>
+                    <span>{{ lang("Gross Profit") }}</span>
                     <div class="summary-icon profit">
                         <i class="fa-solid fa-chart-line"></i>
                     </div>
@@ -50,13 +40,13 @@
                         <i class="fa-solid fa-arrow-trend-up"></i>
                         0%
                     </span>
-                    <span>vs previous period</span>
+                    <span>{{ lang("vs previous period") }}</span>
                 </div>
             </div>
 
             <div class="summary-card">
                 <div class="summary-card-top">
-                    <span>Total Transactions</span>
+                    <span>{{ lang("Total Transactions") }}</span>
                     <div class="summary-icon transactions">
                         <i class="fa-solid fa-receipt"></i>
                     </div>
@@ -67,20 +57,20 @@
                         <i class="fa-solid fa-arrow-trend-up"></i>
                         0%
                     </span>
-                    <span>vs previous period</span>
+                    <span>{{ lang("vs previous period") }}</span>
                 </div>
             </div>
 
             <div class="summary-card">
                 <div class="summary-card-top">
-                    <span>Active Cashiers</span>
+                    <span>{{ lang("Active Cashiers") }}</span>
                     <div class="summary-icon cashiers">
                         <i class="fa-solid fa-users"></i>
                     </div>
                 </div>
                 <h2>{{ number_format($activeCashiers) }}</h2>
                 <div class="summary-footer">
-                    <span>Currently active</span>
+                    <span>{{ lang("Currently active") }}</span>
                 </div>
             </div>
         </div>
@@ -89,10 +79,10 @@
             <div class="dashboard-panel revenue-panel">
                 <div class="panel-header">
                     <div>
-                        <h3>Revenue Overview</h3>
-                        <p>Revenue performance over the last 7 days</p>
+                        <h3>{{ lang("Revenue Overview") }}</h3>
+                        <p>{{ lang("Revenue performance over the last 7 days") }}</p>
                     </div>
-                    <span class="panel-period">Last 7 Days</span>
+                    <span class="panel-period">{{ lang("Last 7 Days") }}</span>
                 </div>
 
                 <div class="revenue-chart">
@@ -103,8 +93,8 @@
             <div class="dashboard-panel">
                 <div class="panel-header">
                     <div>
-                        <h3>Payment Methods</h3>
-                        <p>Transaction distribution</p>
+                        <h3>{{ lang("Payment Methods") }}</h3>
+                        <p>{{ lang("Transaction distribution") }}</p>
                     </div>
                 </div>
 
@@ -115,12 +105,12 @@
                     <div class="payment-legend">
                         <div>
                             <span class="legend-dot cash"></span>
-                            <span>Cash</span>
+                            <span>{{ lang("Cash") }}</span>
                             <strong>{{ $paymentPercentages['cash'] }}%</strong>
                         </div>
                         <div>
                             <span class="legend-dot card"></span>
-                            <span>Card</span>
+                            <span>{{ lang("Card") }}</span>
                             <strong>{{ $paymentPercentages['card'] }}%</strong>
                         </div>
                         <div>
@@ -137,19 +127,19 @@
             <div class="dashboard-panel">
                 <div class="panel-header">
                     <div>
-                        <h3>Best Selling Products</h3>
-                        <p>Top products by quantity sold</p>
+                        <h3>{{ lang("Best Selling Products") }}</h3>
+                        <p>{{ lang("Top products by quantity sold") }}</p>
                     </div>
-                    <a href="{{ route('product.index') }}">View Products</a>
+                    <a href="{{ route('product.index') }}">{{ lang("View Products") }}</a>
                 </div>
 
                 <div class="table-wrap">
                     <table class="dashboard-table">
                         <thead>
                             <tr>
-                                <th>Product</th>
-                                <th>Sold</th>
-                                <th>Revenue</th>
+                                <th>{{ lang("Product") }}</th>
+                                <th>{{ lang("Sold") }}</th>
+                                <th>{{ lang("Revenue") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -162,7 +152,7 @@
                             @empty
                                 <tr>
                                     <td colspan="3" class="empty-state">
-                                        No product data available
+                                        {{ lang("No product data available") }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -174,10 +164,10 @@
             <div class="dashboard-panel">
                 <div class="panel-header">
                     <div>
-                        <h3>Low Stock Alerts</h3>
-                        <p>Products that need restocking</p>
+                        <h3>{{ lang("Low Stock Alerts") }}</h3>
+                        <p>{{ lang("Products that need restocking") }}</p>
                     </div>
-                    <a href="{{ route('stock.index') }}">View Stocks</a>
+                    <a href="{{ route('stock.index') }}">{{ lang("View Stocks") }}</a>
                 </div>
 
                 <div class="low-stock-list">
@@ -185,14 +175,14 @@
                         <div class="low-stock-item">
                             <div>
                                 <strong>{{ $item->ingredient->name }}</strong>
-                                <span>{{ $item->branch->name ?? 'Unknown Branch' }}</span>
+                                <span>{{ $item->branch->name ?? lang('Unknown Branch') }}</span>
                             </div>
-                            <strong>{{ $item->stock }} left</strong>
+                            <strong>{{ $item->stock }} {{ lang("left") }}</strong>
                         </div>
                     @empty
                         <div class="empty-state">
                             <i class="fa-solid fa-box-open"></i>
-                            <span>No stock alerts</span>
+                            <span>{{ lang("No stock alerts") }}</span>
                         </div>
                     @endforelse
                 </div>
@@ -202,29 +192,29 @@
         <div class="dashboard-panel recent-transactions">
             <div class="panel-header">
                 <div>
-                    <h3>Recent Transactions</h3>
-                    <p>Latest completed transactions</p>
+                    <h3>{{ lang("Recent Transactions") }}</h3>
+                    <p>{{ lang("Latest completed transactions") }}</p>
                 </div>
-                <a href="{{ route('order.index') }}">View All Orders</a>
+                <a href="{{ route('order.index') }}">{{ lang("View All Orders") }}</a>
             </div>
 
             <div class="table-wrap">
                 <table class="dashboard-table">
                     <thead>
                         <tr>
-                            <th>Order ID</th>
-                            <th>Cashier</th>
-                            <th>Payment</th>
-                            <th>Total</th>
-                            <th>Date</th>
-                            <th>Status</th>
+                            <th>{{ lang("Order ID") }}</th>
+                            <th>{{ lang("Cashier") }}</th>
+                            <th>{{ lang("Payment") }}</th>
+                            <th>{{ lang("Total") }}</th>
+                            <th>{{ lang("Date") }}</th>
+                            <th>{{ lang("Status") }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($recentTransactions as $order)
                             <tr>
                                 <td>{{ $order->normalized_id ?? $order->id }}</td>
-                                <td>{{ $order->cashier->name ?? 'Unknown' }}</td>
+                                <td>{{ $order->cashier->name ?? lang('Unknown') }}</td>
                                 <td>{{ strtoupper($order->payment_type) }}</td>
                                 <td>Rp {{ number_format($order->total, 0, ',', '.') }}</td>
                                 <td>{{ $order->created_at->format('d M Y, H:i') }}</td>
@@ -233,7 +223,7 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="empty-state">
-                                    No transactions available
+                                    {{ lang("No transactions available") }}
                                 </td>
                             </tr>
                         @endforelse
@@ -255,7 +245,7 @@
             data: {
                 labels: @json($revenueLabels),
                 datasets: [{
-                    label: 'Revenue',
+                    label: @json(lang("Revenue")),
                     data: @json($revenueValues),
                     borderColor: '#3b82f6',
                     backgroundColor: 'rgba(59,130,246,.12)',
@@ -320,7 +310,11 @@
         new Chart(paymentCtx, {
             type: 'doughnut',
             data: {
-                labels: ['Cash', 'Card', 'QRIS'],
+                labels: [
+                    @json(lang("Cash")),
+                    @json(lang("Card")),
+                    "QRIS"
+                ],
                 datasets: [{
                     data: @json(array_values($paymentMethods)),
                     backgroundColor: ['#3b82f6', '#22c55e', '#a855f7'],
@@ -342,7 +336,7 @@
                         bodyColor: '#cbd5e1',
                         callbacks: {
                             label: function(context) {
-                                return context.label + ': ' + context.raw + ' transactions';
+                                return context.label + ': ' + context.raw + ' ' + @json(lang("transactions"));
                             }
                         }
                     }

@@ -6,25 +6,25 @@
             @csrf
             <div class="page-header">
                 <div>
-                    <h1>New Product</h1>
-                    <p>Add a new product and define its recipe ingredients.</p>
+                    <h1>{{ lang("New Product") }}</h1>
+                    <p>{{ lang("Add a new product and define its recipe ingredients.") }}</p>
                 </div>
 
                 <button type="submit" class="btn-primary">
                     <i class="fa-solid fa-floppy-disk"></i>
-                    Save Product
+                    {{ lang("Save Product") }}
                 </button>
             </div>
 
             <div class="form-card">
                 <div class="form-card-header">
-                    <h2>Product Information</h2>
-                    <p>Basic information about the product.</p>
+                    <h2>{{ lang("Product Information") }}</h2>
+                    <p>{{ lang("Basic information about the product.") }}</p>
                 </div>
 
                 <div class="form-grid">
                     <div class="form-group no-margin">
-                        <label>Product Name</label>
+                        <label>{{ lang("Product Name") }}</label>
                         <input
                             type="text"
                             name="name"
@@ -33,11 +33,11 @@
                     </div>
 
                     <div class="form-group no-margin">
-                        <label>Category</label>
+                        <label>{{ lang("Category") }}</label>
 
                         <select name="product_category_id" required>
                             <option value="" selected disabled>
-                                -- Select Category --
+                                -- {{ lang("Select Category") }} --
                             </option>
 
                             @foreach ($categories as $category)
@@ -50,11 +50,11 @@
                     </div>
 
                     <div class="form-group no-margin">
-                        <label>Subcategory</label>
+                        <label>{{ lang("Subcategory") }}</label>
 
                         <select name="product_subcategory_id">
                             <option value="" selected disabled>
-                                -- Select Subcategory --
+                                -- {{ lang("Select Subcategory") }} --
                             </option>
 
                             @foreach ($subcategories as $subcategory)
@@ -67,7 +67,7 @@
                     </div>
 
                     <div class="form-group no-margin">
-                        <label>Harga Jual</label>
+                        <label>{{ lang("Harga Jual") }}</label>
                         <input
                             type="text"
                             inputmode="numeric"
@@ -79,7 +79,7 @@
 
                     {{-- Harga Modal --}}
                     <div class="form-group no-margin">
-                        <label>Harga Modal</label>
+                        <label>{{ lang("Harga Modal") }}</label>
                         <input
                             type="text"
                             inputmode="numeric"
@@ -97,7 +97,7 @@
                                 margin-top: 5px;
                             "
                             >
-                            Harga modal tidak boleh kurang dari ingredient cost.
+                            {{ lang("Harga modal tidak boleh kurang dari ingredient cost.") }}
                         </small>
                     </div>
                 </div>
@@ -107,8 +107,8 @@
             <div class="form-card">
                 <div class="form-card-header">
                     <div>
-                        <h2>Ingredients</h2>
-                        <p>Define the ingredients used to produce this product.</p>
+                        <h2>{{ lang("Ingredients") }}</h2>
+                        <p>{{ lang("Define the ingredients used to produce this product.") }}</p>
                     </div>
                 </div>
 
@@ -116,11 +116,11 @@
                 {{-- Add Ingredient --}}
                 <div class="">
                     <div class="form-group">
-                        <label>Item</label>
+                        <label>{{ lang("Item") }}</label>
 
                         <select id="ingredientSelect">
                             <option value="" selected disabled>
-                                -- Select Ingredient --
+                                -- {{ lang("Select Ingredient") }} --
                             </option>
 
                             @foreach ($ingredients as $ingredient)
@@ -138,7 +138,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Quantity</label>
+                        <label>{{ lang("Quantity") }}</label>
 
                         <input
                             type="number"
@@ -155,7 +155,7 @@
                             id="addIngredientButton">
 
                             <i class="fa-solid fa-plus"></i>
-                            Add Ingredient
+                            {{ lang("Add Ingredient") }}
                         </button>
                     </div>
                 </div>
@@ -164,8 +164,8 @@
                 <div class="used-ingredients">
                     <div class="used-ingredients-header">
                         <div>
-                            <h3>Used Ingredients</h3>
-                            <p>Ingredients included in this product recipe.</p>
+                            <h3>{{ lang("Used Ingredients") }}</h3>
+                            <p>{{ lang("Ingredients included in this product recipe.") }}</p>
                         </div>
                     </div>
 
@@ -173,13 +173,13 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th style="width: 0">ITEM ID</th>
-                                    <th style="width: 0">NAME</th>
-                                    <th style="width: 0">SATUAN</th>
-                                    <th style="width: 0">HARGA SATUAN</th>
-                                    <th style="width: 0; text-align: left">QUANTITY</th>
-                                    <th style="">COST</th>
-                                    <th style="width: 0; text-align: right">ACTION</th>
+                                    <th style="width: 0">{{ lang("ITEM ID") }}</th>
+                                    <th style="width: 0">{{ lang("NAME") }}</th>
+                                    <th style="width: 0">{{ lang("SATUAN") }}</th>
+                                    <th style="width: 0">{{ lang("HARGA SATUAN") }}</th>
+                                    <th style="width: 0; text-align: left">{{ lang("QUANTITY") }}</th>
+                                    <th style="">{{ lang("COST") }}</th>
+                                    <th style="width: 0; text-align: right">{{ lang("ACTION") }}</th>
                                 </tr>
                             </thead>
 
@@ -187,7 +187,7 @@
                                 <tr id="emptyIngredientRow">
                                     <td colspan="99999" style="text-align: center">
                                         <span class="date-cell">
-                                            No ingredients added yet.
+                                            {{ lang("No ingredients added yet.") }}
                                         </span>
                                     </td>
                                 </tr>
@@ -200,20 +200,20 @@
             {{-- Pricing Summary --}}
             <div class="form-card">
                 <div class="form-card-header">
-                    <h2>Pricing Summary</h2>
-                    <p>Product cost and estimated profit.</p>
+                    <h2>{{ lang("Pricing Summary") }}</h2>
+                    <p>{{ lang("Product cost and estimated profit.") }}</p>
                 </div>
 
                 <div class="summary-grid" style="display: flex; flex-direction: column; gap: 12px;">
                     <div class="summary-item">
-                        <span>Ingredient Cost</span>
+                        <span>{{ lang("Ingredient Cost") }}</span>
                         <strong id="ingredientCostSummary">
                             Rp0
                         </strong>
                     </div>
 
                     <div class="summary-item">
-                        <span>Harga Modal</span>
+                        <span>{{ lang("Harga Modal") }}</span>
                         <strong id="hargaModalSummary">
                             Rp0
                         </strong>
@@ -227,7 +227,7 @@
                     </div>
 
                     <div class="summary-item">
-                        <span>Estimated Profit</span>
+                        <span>{{ lang("Estimated Profit") }}</span>
                         <strong id="estimatedProfitSummary" style="color:#4ade80">
                             Rp0
                         </strong>
