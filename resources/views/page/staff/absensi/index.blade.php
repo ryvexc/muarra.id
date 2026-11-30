@@ -87,7 +87,7 @@
                                 <th style="width: 0;">ROLE</th>
                                 <th>ASSIGNED IN</th>
                                 <th style="width: 0">STATUS</th>
-                                <th style="width: 0">CREATED AT</th>
+                                <th style="width: 0">JAM MASUK</th>
                                 <th style="text-align: right; width: 0">ACTIONS</th>
                             </tr>
                         </thead>
@@ -112,7 +112,7 @@
 
                                     @if ($staff->absensi)
                                         <td style="color: #4ade80">Sudah Absen</td>
-                                        <td class="date-cell" style="text-align: right">{{ $staff->created_at }}</td>
+                                        <td class="date-cell" style="text-align: right">{{ $staff->absensi->created_at }}</td>
                                         <td class="actions">
                                             <button class="icon-btn primary open-modal" title="Edit" data-modal="editModal-{{ $staff->id }}" onclick="window.open('{{ asset('storage/'.$staff->absensi->pict_path) }}', '_blank')">
                                                 <i class="fa-solid fa-eye"></i>

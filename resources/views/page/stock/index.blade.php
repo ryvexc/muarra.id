@@ -291,7 +291,102 @@
             </div>
         </div>
 
-        @foreach ($ingredients as $ingredient)
+        @if (request("branch_id")) @foreach ($inventories as $inventory)
+            <div id="editModal-{{ $inventory->ingredient->id }}" class="modal">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <div class="modal-title">
+                            <div class="modal-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div>
+                                <h2>Edit Ingredient/Stock</h2>
+                                <p>Edit #{{ $inventory->ingredient->normalizedId() }}.</p>
+                            </div>
+                        </div>
+
+                        <button class="close-modal" type="button">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form method="POST" action="{{ route('stock.edit', ['id' => $inventory->ingredient->id]) }}">
+                        @csrf
+                        @method("PUT")
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Ingredient Name</label>
+                                <input type="text" placeholder="Example: Sugar" name="name" value="{{ $inventory->ingredient->name }}">
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-primary" type="submit">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Save
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="deleteModal-{{ $inventory->ingredient->id }}" class="modal">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <div class="modal-title">
+                            <div class="modal-icon">
+                                <i class="fa-solid fa-box"></i>
+                            </div>
+                            <div>
+                                <h2>Delete Ingredient/Stock</h2>
+                                <p>Delete #{{ $inventory->ingredient->normalizedId() }}.</p>
+                            </div>
+                        </div>
+
+                        <button class="close-modal" type="button">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <form method="POST" action="{{ route('stock.delete', ['id' => $inventory->ingredient->id]) }}">
+                        @csrf
+                        @method("DELETE")
+
+                        <div style="padding: 16px">
+                            <p style="margin-bottom: 12px">Are you sure you wanna delete this Stock/Ingredients?</p>
+    
+                            <ul class="info-list">
+                                <li>
+                                    <span class="label">Name</span>
+                                    <span class="value">{{ $inventory->ingredient->name }}</span>
+                                </li>
+    
+                                <li>
+                                    <span class="label">Current Total Stock</span>
+                                    <span class="value">{{ $inventory->stock }} {{ $inventory->ingredient->unit_of_measurement->symbol }}</span>
+                                </li>
+    
+                                <li>
+                                    <span class="label">Unit</span>
+                                    <span class="value">{{ $inventory->ingredient->unit_of_measurement->name }}</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn-secondary modal-close" type="button">Cancel</button>
+                            <button class="btn-primary" type="submit">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                Yes, Delete it
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endforeach @else @foreach ($ingredients as $ingredient)
             <div id="editModal-{{ $ingredient->id }}" class="modal">
                 <div class="modal-content">
 
@@ -361,22 +456,17 @@
                             <ul class="info-list">
                                 <li>
                                     <span class="label">Name</span>
-                                    <span class="value">Sugar</span>
+                                    <span class="value">{{ $ingredient->name }}</span>
                                 </li>
     
                                 <li>
-                                    <span class="label">Current Stock</span>
-                                    <span class="value">32 Gr</span>
+                                    <span class="label">Current Total Stock</span>
+                                    <span class="value">{{ $ingredient->inventory->sum("stock") }} {{ $ingredient->unit_of_measurement->symbol }}</span>
                                 </li>
     
                                 <li>
                                     <span class="label">Unit</span>
-                                    <span class="value">Gram</span>
-                                </li>
-    
-                                <li>
-                                    <span class="label">Last Updated</span>
-                                    <span class="value">26 Sep 2026 · 09:35</span>
+                                    <span class="value">{{ $ingredient->unit_of_measurement->name }}</span>
                                 </li>
                             </ul>
                         </div>
@@ -391,7 +481,7 @@
                     </form>
                 </div>
             </div>
-        @endforeach
+        @endforeach @endif
     </section>
 @endsection
 
