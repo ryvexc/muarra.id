@@ -244,6 +244,24 @@
 
 @section("script")
     <script>
+        var settings = {
+            create: false,
+            maxItems: 1,
+            allowEmptyOption: true,
+            plugins: ['dropdown_input'],
+            onDelete: function (values, event) {
+                if (event && event.key === "Backspace") {
+                    return false;
+                }
+
+                return true;
+            }
+        };
+
+        new TomSelect('#ingredientSelect',settings);
+    </script>
+
+    <script>
         document.querySelectorAll('.currency-input').forEach(input => {
             input.addEventListener('input', function () {
                 let raw = this.value.replace(/\D/g, '');

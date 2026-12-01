@@ -319,6 +319,24 @@
                                 <label>{{ lang("Ingredient Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $inventory->ingredient->name }}">
                             </div>
+
+                            <div style="display: flex; gap: 20px">
+                                <div class="form-group" style="width: 100%">
+                                    <label>{{ lang("Harga Satuan") }}</label>
+                                    <input type="text" inputmode="numeric" class="currency-input" placeholder="0" name="harga_satuan" required value="{{ $inventory->ingredient->harga_satuan }}">
+                                </div>
+
+                                <div class="form-group" style="width: 100%">
+                                    <label>{{ lang("Unit of Measurement") }}</label>
+                                    <select name="unit_of_measurement_id" required>
+                                        <option value="" selected disabled>{{lang("-- Select Unit --")}}</option>
+        
+                                        @foreach ($units as $unit)
+                                            <option value="{{ $unit->id }}" @selected($unit->id == $inventory->ingredient->unit_of_measurement->id)>{{ $unit->symbol }} ({{ $unit->name }})</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="modal-footer">
@@ -414,6 +432,24 @@
                                 <label>{{ lang("Ingredient Name") }}</label>
                                 <input type="text" placeholder="Example: Sugar" name="name" value="{{ $ingredient->name }}">
                             </div>
+
+                            <div style="display: flex; gap: 20px">
+                                <div class="form-group" style="width: 100%">
+                                    <label>{{ lang("Harga Satuan") }}</label>
+                                    <input type="text" inputmode="numeric" class="currency-input" placeholder="0" name="harga_satuan" required value="{{ $ingredient->harga_satuan }}">
+                                </div>
+
+                                <div class="form-group" style="width: 100%">
+                                    <label>{{ lang("Unit of Measurement") }}</label>
+                                    <select name="unit_of_measurement_id" required>
+                                        <option value="" selected disabled>{{lang("-- Select Unit --")}}</option>
+        
+                                        @foreach ($units as $unit)
+                                            <option value="{{ $unit->id }}" @selected($unit->id == $ingredient->unit_of_measurement->id)>{{ $unit->symbol }} ({{ $unit->name }})</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="modal-footer">
@@ -488,20 +524,20 @@
 @section("script")
     <script>
         document.querySelectorAll('.currency-input').forEach(input => {
-        input.addEventListener('input', function () {
-            let raw = this.value.replace(/\D/g, '');
+            input.addEventListener('input', function () {
+                let raw = this.value.replace(/\D/g, '');
 
-            this.value = raw
-                ? new Intl.NumberFormat('id-ID').format(Number(raw))
-                : '';
+                this.value = raw
+                    ? new Intl.NumberFormat('id-ID').format(Number(raw))
+                    : '';
 
-            // Cari hidden input yang namanya *_raw
-            const rawInput = document.getElementById(`${this.id}_raw`);
+                // Cari hidden input yang namanya *_raw
+                const rawInput = document.getElementById(`${this.id}_raw`);
 
-            if (rawInput) {
-                rawInput.value = raw;
-            }
+                if (rawInput) {
+                    rawInput.value = raw;
+                }
+            });
         });
-    });
     </script>
 @endsection

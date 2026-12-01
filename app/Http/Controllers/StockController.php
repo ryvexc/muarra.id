@@ -83,6 +83,8 @@ class StockController extends Controller
     {
         $ingredient = Ingredient::find($id);
         $ingredient->name = $request->name;
+        $ingredient->unit_of_measurement_id = $request->unit_of_measurement_id;
+        $ingredient->harga_satuan = str_replace(".", "", $request->harga_satuan);
         $ingredient->updated_at = Carbon::now();
         $ingredient->save();
 

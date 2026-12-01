@@ -88,7 +88,8 @@
                                 <th style="width: 0;">NAMA BARANG</th>
                                 <th style="width: 0;">JUMLAH</th>
                                 <th style="width: 0;">SATUAN</th>
-                                <th style="">{{ lang("BRANCH") }}</th>
+                                <th style="width: 0;">{{ lang("BRANCH") }}</th>
+                                <th style="">{{ lang("TOTAL PRICE") }}</th>
                                 <th style="width: 0; text-align: right">{{ lang("CREATED AT") }}</th>
                             </tr>
                         </thead>
@@ -108,6 +109,7 @@
                                     <td style="text-align: right">{{ $supply->quantity }}</td>
                                     <td>{{ $supply->ingredient->unit_of_measurement->symbol }}</td>
                                     <td>{{ $supply->branch->name }}</td>
+                                    <td>{{ App\Support\Currency::format("IDR", $supply->ingredient->harga_satuan * $supply->quantity) }}</td>
                                     <td class="date-cell" style="text-align: right">{{ $supply->created_at }}</td>
                                 </tr>
                             @empty
