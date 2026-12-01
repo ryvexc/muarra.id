@@ -14,9 +14,10 @@ class ProductController extends Controller
     {
         $user = Staff::find($request->user()->id);
 
-        $products = Product::all()
-            ->where("tenant_id", $user->tenant->id)
-            ->whereNull("deleted_at");
+        $products = Product::where("tenant_id", $user->tenant->id)
+            ->whereNull("deleted_at")
+            ->get()
+            ->values();
 
         return Response::json([
             "message" => "Get products success",
