@@ -48,7 +48,7 @@
                             <circle cx="11" cy="11" r="7" />
                             <path d="m21 21-4.3-4.3" />
                         </svg>
-                        <input placeholder="{{ lang("I'm looking for...") }}">
+                        <input id="implementSearch-input" placeholder="{{ lang("I'm looking for...") }}">
                     </div>
                     <div class="toolbar-right">
                         <button class="btn-success" onclick="window.location.href = '{{ route('staff.export', request()->query()) }}'">

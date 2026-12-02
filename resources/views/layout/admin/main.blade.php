@@ -30,6 +30,21 @@
         </div>
 
         <script>
+            const productSearch = document.getElementById('implementSearch-input');
+            const productRows = document.querySelectorAll('tbody tr');
+
+            productSearch.addEventListener('input', function () {
+                const keyword = this.value.toLowerCase().trim();
+
+                productRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+
+                    row.style.display = text.includes(keyword) ? '' : 'none';
+                });
+            });
+        </script>
+
+        <script>
             const openButtons = document.querySelectorAll(".open-modal");
 
             openButtons.forEach(btn=>{

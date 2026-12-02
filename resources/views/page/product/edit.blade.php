@@ -231,6 +231,13 @@
                     </div>
 
                     <div class="summary-item">
+                        <span>Persentase</span>
+                        <strong id="persentaseJualSummary">
+                            0%
+                        </strong>
+                    </div>
+
+                    <div class="summary-item">
                         <span>Estimated Profit</span>
                         <strong id="estimatedProfitSummary" style="color:#4ade80">
                             Rp0
@@ -321,6 +328,10 @@
         "hargaJualSummary"
     );
 
+    const persentaseJualSummary = document.getElementById(
+        "persentaseJualSummary"
+    );
+
     const estimatedProfitSummary = document.getElementById(
         "estimatedProfitSummary"
     );
@@ -378,6 +389,10 @@
 
         const estimatedProfit = hargaJual - hargaModal;
 
+        const profitPercentage = hargaJual > 0
+            ? (estimatedProfit / hargaJual) * 100
+            : 0;
+
         ingredientCostSummary.textContent =
             formatCurrency(ingredientCost);
 
@@ -387,8 +402,15 @@
         hargaJualSummary.textContent =
             formatCurrency(hargaJual);
 
+        persentaseJualSummary.textContent = `${profitPercentage.toFixed(2)}%`;
+
         estimatedProfitSummary.textContent =
             formatCurrency(estimatedProfit);
+
+        persentaseJualSummary.style.color =
+            estimatedProfit < 0
+                ? "#f87171"
+                : "#4ade80";
 
         estimatedProfitSummary.style.color =
             estimatedProfit < 0
