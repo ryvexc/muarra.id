@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('branches', function (Blueprint $table) {
-            $table->foreignId("manager_id")->nullable()->references("id")->on("staffs")->onDelete("SET NULL");
+            if (! Schema::hasColumn('branches', 'manager_id')) {
+                $table->foreignId('manager_id')
+                    ->nullable();
+            }
         });
     }
 

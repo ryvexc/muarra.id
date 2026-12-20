@@ -9,7 +9,8 @@ class Tenant extends Model
 {
     use HasNormalizedId;
 
-    public const ID_PREFIX = "TNT";
+    public const ID_PREFIX = 'TNT';
+
     public const ID_NUMBER_LENGTH = 4;
 
     public function user()
@@ -20,5 +21,10 @@ class Tenant extends Model
     public function branch()
     {
         return $this->hasMany(Branch::class);
+    }
+
+    public function landingPageSettings()
+    {
+        return $this->hasOne(LandingPageSetting::class);
     }
 }

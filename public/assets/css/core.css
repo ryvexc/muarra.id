@@ -2530,3 +2530,420 @@ tbody tr.row-danger:hover{
     outline: none;
     box-sizing: border-box;
 }
+
+
+
+.settings-page {
+    width: 100%;
+}
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* Navigation */
+.settings-navigation {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: var(--card-bg, rgba(23, 26, 33, .82));
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+}
+
+.settings-nav-label {
+    padding: 4px 10px 12px;
+    color: #8490a1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #9ba5b5;
+    font-size: 13px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.settings-nav-item i {
+    width: 17px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.settings-nav-item:hover,
+.settings-nav-item.active {
+    color: white;
+    background: var(--surface-2);
+}
+
+.settings-nav-item.active {
+    color: var(--primary);
+}
+
+/* Content */
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.settings-card {
+    scroll-margin-top: 24px;
+    padding: 24px;
+    background: var(--card-bg, #171a21);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px;
+}
+
+.settings-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.settings-card-header h3 {
+    margin: 0 0 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.settings-card-header p {
+    margin: 0;
+    color: #8490a1;
+    font-size: 12px;
+}
+
+.settings-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    color: var(--primary);
+    background: rgba(255,255,255,.06);
+    border-radius: 10px;
+}
+
+/* Form */
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.settings-field label {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Match Muarra form-group styling */
+.settings-field input,
+.settings-field select,
+.settings-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 14px;
+    color: white;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .15s;
+    box-sizing: border-box;
+}
+
+.settings-field input:focus,
+.settings-field select:focus,
+.settings-field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #12151b;
+}
+
+.settings-field textarea {
+    resize: vertical;
+}
+
+.settings-field input:disabled,
+.settings-field select:disabled,
+.settings-field textarea:disabled {
+    color: #778294;
+    cursor: not-allowed;
+    opacity: .7;
+}
+
+.settings-field input::placeholder,
+.settings-field textarea::placeholder {
+    color: #8490a1;
+}
+
+/* Slug Input */
+.slug-input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .15s;
+    box-sizing: border-box;
+}
+
+.slug-input-group:focus-within {
+    border-color: var(--primary);
+    background: #12151b;
+}
+
+.slug-prefix,
+.slug-suffix {
+    flex-shrink: 0;
+    padding: 0 12px;
+    color: #8490a1;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.slug-input-group input {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    min-height: 42px;
+    padding: 11px 0;
+    color: white;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.slug-input-group input:focus {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Card Footer */
+.settings-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.settings-card-footer > span {
+    color: #8490a1;
+    font-size: 11px;
+}
+
+.settings-save-button {
+    flex-shrink: 0;
+    padding: 11px 16px;
+    color: white;
+    background: var(--primary);
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.settings-save-button:hover {
+    filter: brightness(1.1);
+}
+
+/* Options */
+.settings-options {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    cursor: pointer;
+}
+
+.settings-option:last-child {
+    border-bottom: 0;
+}
+
+.settings-option > div:not(.settings-option-title) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-option strong {
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.settings-option span:not(.settings-switch) {
+    color: #8490a1;
+    font-size: 11px;
+}
+
+.settings-option input {
+    position: absolute;
+    right: 0;
+    width: 38px;
+    height: 22px;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.settings-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 38px;
+    height: 22px;
+    background: #374151;
+    border-radius: 20px;
+    transition: .2s ease;
+}
+
+.settings-switch::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    content: "";
+    background: white;
+    border-radius: 50%;
+    transition: .2s ease;
+}
+
+.settings-option input:checked + .settings-switch {
+    background: var(--primary);
+}
+
+.settings-option input:checked + .settings-switch::after {
+    transform: translateX(16px);
+}
+
+/* Option Titles */
+.settings-option-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-option-title > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Payment Icons */
+.payment-method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.payment-method-icon.cash {
+    color: #4ade80;
+    background: rgba(34,197,94,.12);
+}
+
+.payment-method-icon.card {
+    color: var(--primary);
+    background: rgba(255,255,255,.06);
+}
+
+.payment-method-icon.qris {
+    color: #c084fc;
+    background: rgba(168,85,247,.12);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .settings-nav-label {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .settings-card {
+        padding: 18px;
+    }
+
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-field.full-width {
+        grid-column: auto;
+    }
+
+    .settings-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-save-button {
+        width: 100%;
+    }
+}

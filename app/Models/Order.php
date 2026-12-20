@@ -9,10 +9,23 @@ class Order extends Model
 {
     use HasNormalizedId;
 
-    public const ID_PREFIX = "ORD";
+    public const ID_PREFIX = 'ORD';
+
     public const ID_NUMBER_LENGTH = 4;
 
-    public $with = ["orderItems"];
+    public $with = ['orderItems'];
+
+    protected function casts(): array
+    {
+        return [
+            'is_audited' => 'boolean',
+        ];
+    }
+
+    public function shiftUpload()
+    {
+        return $this->belongsTo(ShiftUpload::class, 'shift_upload_id');
+    }
 
     public function cashier()
     {

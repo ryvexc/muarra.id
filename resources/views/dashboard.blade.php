@@ -5,8 +5,39 @@
         <div class="page-header">
             <div>
                 <h1>{{ lang("Dashboard") }}</h1>
-                <p>{{ lang("Here's what's happening with your business today.") }}</p>
+                <p>{{ lang("Here's what's happening with your business today.") }} · <strong>{{ $periodLabel }}</strong></p>
             </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+            <div style="display: inline-flex; flex-wrap: wrap; gap: 8px;">
+                @foreach (['today' => 'Today', 'week' => 'This Week', 'month' => 'This Month', 'year' => 'This Year'] as $key => $label)
+                    <a
+                        href="{{ route('dashboard.index', ['period' => $key]) }}"
+                        class="{{ $period === $key ? 'btn-primary' : 'btn' }}"
+                        style="text-decoration: none;"
+                    >
+                        {{ lang($label) }}
+                    </a>
+                @endforeach
+            </div>
+
+            <form method="GET" action="{{ route('dashboard.index') }}" style="display: inline-flex; align-items: flex-end; flex-wrap: wrap; gap: 12px;">
+                <div class="form-group form-group-compact" style="margin: 0;">
+                    <label>{{ lang("From") }}</label>
+                    <input type="date" name="start_date" value="{{ $startDateInput }}" required>
+                </div>
+
+                <div class="form-group form-group-compact" style="margin: 0;">
+                    <label>{{ lang("To") }}</label>
+                    <input type="date" name="end_date" value="{{ $endDateInput }}" required>
+                </div>
+
+                <button type="submit" class="{{ $period === 'custom' ? 'btn-primary' : 'btn' }}">
+                    <i class="fa-solid fa-filter"></i>
+                    {{ lang("Apply") }}
+                </button>
+            </form>
         </div>
 
         <div class="dashboard-summary">
@@ -19,9 +50,9 @@
                 </div>
                 <h2>{{ App\Support\Currency::format("IDR", $totalRevenue, 0, ',', '.') }}</h2>
                 <div class="summary-footer">
-                    <span class="positive">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                        0%
+                    <span class="{{ $revenueChange >= 0 ? 'positive' : 'negative' }}">
+                        <i class="fa-solid {{ $revenueChange >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}"></i>
+                        {{ $revenueChange > 0 ? '+' : '' }}{{ $revenueChange }}%
                     </span>
                     <span>{{ lang("vs previous period") }}</span>
                 </div>
@@ -36,9 +67,9 @@
                 </div>
                 <h2>{{ App\Support\Currency::format("IDR", $totalGrossRevenue, 0, ',', '.') }}</h2>
                 <div class="summary-footer">
-                    <span class="positive">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                        0%
+                    <span class="{{ $grossRevenueChange >= 0 ? 'positive' : 'negative' }}">
+                        <i class="fa-solid {{ $grossRevenueChange >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}"></i>
+                        {{ $grossRevenueChange > 0 ? '+' : '' }}{{ $grossRevenueChange }}%
                     </span>
                     <span>{{ lang("vs previous period") }}</span>
                 </div>
@@ -53,9 +84,9 @@
                 </div>
                 <h2>{{ number_format($totalTransactions) }}</h2>
                 <div class="summary-footer">
-                    <span class="positive">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                        0%
+                    <span class="{{ $transactionChange >= 0 ? 'positive' : 'negative' }}">
+                        <i class="fa-solid {{ $transactionChange >= 0 ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down' }}"></i>
+                        {{ $transactionChange > 0 ? '+' : '' }}{{ $transactionChange }}%
                     </span>
                     <span>{{ lang("vs previous period") }}</span>
                 </div>
@@ -80,9 +111,9 @@
                 <div class="panel-header">
                     <div>
                         <h3>{{ lang("Revenue Overview") }}</h3>
-                        <p>{{ lang("Revenue performance over the last 7 days") }}</p>
+                        <p>{{ $chartSubtitle }}</p>
                     </div>
-                    <span class="panel-period">{{ lang("Last 7 Days") }}</span>
+                    <span class="panel-period">{{ $chartPeriodLabel }}</span>
                 </div>
 
                 <div class="revenue-chart">

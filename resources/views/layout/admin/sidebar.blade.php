@@ -34,6 +34,11 @@
                     <span>{{ lang("Orders") }}</span>
                 </a>
 
+                <a class="menu-item {{ request()->routeIs('shift.*') ? 'active' : '' }}" href="{{ route('shift.index') }}">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>{{ lang("Shifts") }}</span>
+                </a>
+
                 <a class="menu-item {{ request()->routeIs('branch.*') ? 'active' : '' }}" href="{{ route('branch.index') }}">
                     <i class="fa-solid fa-code-branch"></i>
                     <span>{{ lang("Branches") }}</span>
@@ -131,6 +136,11 @@
                     <span>{{ lang("Orders") }}</span>
                 </a>
 
+                <a class="menu-item {{ request()->routeIs('shift.*') ? 'active' : '' }}" href="{{ route('shift.index') }}">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>{{ lang("Shifts") }}</span>
+                </a>
+
                 <a class="menu-item {{ request()->routeIs('staff.index') ? 'active' : '' }}" href="{{ route('staff.index') }}">
                     <i class="fa-solid fa-users"></i>
                     <span>{{ lang("Staff") }}</span>
@@ -217,7 +227,7 @@
     </nav>
 
     <div class="sidebar-footer">
-        <a class="menu-item">
+        <a class="menu-item {{ request()->routeIs('settings.*') ? 'active' : '' }}" href="{{ route('settings.index') }}">
             <i class="fa-solid fa-gear"></i>
             <span>{{ lang("Settings") }}</span>
         </a>
