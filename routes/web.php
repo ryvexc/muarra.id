@@ -169,7 +169,7 @@ Route::prefix('journal')->group(function () {
     });
 })->middleware(Authenticate::class);
 
-Route::domain('{tenant}.ryve.org')
+Route::domain('{tenant}.'.config('app.domain'))
     ->middleware(ResolveTenant::class)
     ->group(function () {
         Route::get('/', [LandingPageController::class, 'index'])->name('landing.home');
