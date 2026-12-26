@@ -67,6 +67,8 @@ section{
 
     overflow-y:auto;
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
 
     padding-right: 8px;
     margin-bottom: 16px;
@@ -92,6 +94,7 @@ section{
     display:flex;
     align-items:center;
     gap:12px;
+    flex-shrink:0;
 
     margin-bottom:34px;
 
@@ -101,6 +104,7 @@ section{
 
     width:42px;
     height:42px;
+    flex-shrink:0;
 
     border-radius:14px;
 
@@ -113,6 +117,13 @@ section{
     justify-content:center;
 
     font-size:18px;
+
+}
+
+.logo-text{
+
+    min-width:0;
+    flex:1;
 
 }
 
@@ -129,6 +140,35 @@ section{
     color:var(--text-tertiary);
 
     margin-top:5px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+}
+
+.sidebar-close{
+
+    display:none;
+    width:36px;
+    height:36px;
+    flex-shrink:0;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface-2);
+    color:var(--text-secondary);
+
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    transition:.2s;
+
+}
+
+.sidebar-close:hover{
+
+    background:var(--surface-hover);
+    color:var(--text-primary);
 
 }
 
@@ -237,6 +277,7 @@ nav{
 .sidebar-footer{
     bottom: 0;
     position: sticky;
+    flex-shrink: 0;
     border-top:1px solid var(--border);
 
     padding-top:16px;
@@ -261,17 +302,17 @@ nav{
     width:42px;
     height:42px;
 
-    border:none;
+    border:1px solid var(--border);
 
     border-radius:12px;
 
     background:var(--surface);
 
-    color:white;
+    color:var(--text-primary);
 
     cursor:pointer;
 
-    z-index:1200;
+    z-index:1050;
 
 }
 
@@ -284,10 +325,11 @@ nav{
 
     opacity:0;
     visibility:hidden;
+    pointer-events:none;
 
     transition:.2s;
 
-    z-index:999;
+    z-index:1100;
 
 }
 
@@ -295,16 +337,33 @@ nav{
 
     opacity:1;
     visibility:visible;
+    pointer-events:auto;
 
 }
 
 @media(max-width:768px){
 
+    body.sidebar-open{
+
+        overflow:hidden;
+
+    }
+
     .sidebar{
 
         position:fixed;
+        top:0;
+        left:0;
+
+        width:min(280px, 85vw);
+        height:100vh;
+        height:100dvh;
+
+        z-index:1200;
 
         transform:translateX(-100%);
+        transition:transform .25s ease;
+        pointer-events:none;
 
         box-shadow:20px 0 60px rgba(0,0,0,.35);
 
@@ -313,6 +372,19 @@ nav{
     .sidebar.open{
 
         transform:translateX(0);
+        pointer-events:auto;
+
+    }
+
+    .sidebar-header .logo-text h1{
+
+        font-size:19px;
+
+    }
+
+    .sidebar-close{
+
+        display:flex;
 
     }
 

@@ -17,6 +17,10 @@
                 @endif
             @endauthany
         </div>
+
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
     </div>
 
     <nav id="sidebar-menu">

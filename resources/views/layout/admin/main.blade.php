@@ -19,7 +19,7 @@
 
     <body>
         <div class="layout">
-            <button class="sidebar-toggle" id="sidebarToggle">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
@@ -33,15 +33,17 @@
             const productSearch = document.getElementById('implementSearch-input');
             const productRows = document.querySelectorAll('tbody tr');
 
-            productSearch.addEventListener('input', function () {
-                const keyword = this.value.toLowerCase().trim();
+            if (productSearch) {
+                productSearch.addEventListener('input', function () {
+                    const keyword = this.value.toLowerCase().trim();
 
-                productRows.forEach(row => {
-                    const text = row.textContent.toLowerCase();
+                    productRows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
 
-                    row.style.display = text.includes(keyword) ? '' : 'none';
+                        row.style.display = text.includes(keyword) ? '' : 'none';
+                    });
                 });
-            });
+            }
         </script>
 
         <script>
@@ -81,23 +83,46 @@
             const sidebar = document.getElementById("sidebar");
             const overlay = document.getElementById("sidebarOverlay");
             const toggle = document.getElementById("sidebarToggle");
+            const closeBtn = document.getElementById("sidebarClose");
 
-            toggle.addEventListener("click", () => {
-                sidebar.classList.toggle("open");
-                overlay.classList.toggle("active");
-            });
-
-            overlay.addEventListener("click", () => {
-                sidebar.classList.remove("open");
-                overlay.classList.remove("active");
-            });
-
-            window.addEventListener("resize", () => {
-                if(window.innerWidth > 768){
-                    sidebar.classList.remove("open");
-                    overlay.classList.remove("active");
+            const setSidebarOpen = (isOpen) => {
+                if (!sidebar || !overlay || !toggle) {
+                    return;
                 }
-            });
+
+                sidebar.classList.toggle("open", isOpen);
+                overlay.classList.toggle("active", isOpen);
+                document.body.classList.toggle("sidebar-open", isOpen);
+                toggle.setAttribute("aria-expanded", String(isOpen));
+            };
+
+            if (sidebar && overlay && toggle) {
+                toggle.addEventListener("click", () => {
+                    setSidebarOpen(!sidebar.classList.contains("open"));
+                });
+
+                overlay.addEventListener("click", () => {
+                    setSidebarOpen(false);
+                });
+
+                if (closeBtn) {
+                    closeBtn.addEventListener("click", () => {
+                        setSidebarOpen(false);
+                    });
+                }
+
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape" && sidebar.classList.contains("open")) {
+                        setSidebarOpen(false);
+                    }
+                });
+
+                window.addEventListener("resize", () => {
+                    if (window.innerWidth > 768 && sidebar.classList.contains("open")) {
+                        setSidebarOpen(false);
+                    }
+                });
+            }
 
             const sidebarMenu = document.getElementById('sidebar-menu');
 
