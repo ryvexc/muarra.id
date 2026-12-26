@@ -49,6 +49,7 @@
       .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0;border:1px solid var(--line)}
       .card{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0;display:flex;flex-direction:column}
       .shot{aspect-ratio:1/1;background:var(--panel);display:grid;place-items:center;margin-bottom:18px;overflow:hidden}
+      .shot img{width:100%;height:100%;object-fit:cover;display:block}
       .shot svg{width:62%;height:62%}
       .shot svg *{fill:none;stroke:var(--fg);stroke-width:3}
       .card h3{margin:0 0 4px;font-size:15px}
@@ -105,6 +106,8 @@
     <div class="wrap">
       <a class="logo" href="{{ route('landing.home', ['tenant' => $tenant->slug]) }}">{{ $tenant->name }}</a>
       <nav>
+        <a class="hide" href="{{ route('landing.menu', ['tenant' => $tenant->slug]) }}">Menu</a>
+        <a class="hide" href="{{ route('landing.promo', ['tenant' => $tenant->slug]) }}">Promo</a>
         <a class="hide" href="#produk">Produk</a>
         <a class="hide" href="#unggulan">Unggulan</a>
         <a class="hide" href="#kontak">Kabar</a>
@@ -132,20 +135,7 @@
       <div class="wrap">
         <h2>Products</h2>
         <p class="sub">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
-        <div class="grid" id="grid">
-          @foreach($products as $product)
-            <article class="card">
-              <div class="shot"></div>
-              <h3>{{ $product->name }}</h3>
-              <p>{{ $product->description ?? "No description." }}</p>
-              <div class="row">
-                <span class="price">{{ App\Support\Currency::format("IDR", $product->harga_jual) }}</span>
-                <button class="add" data-add="${x.n}">Tambah</button>
-              </div>
-            </article> 
-          @endforeach
-          
-        </div>
+        @include('page.landing.partials.product-grid', ['products' => $products])
       </div>
     </section>
 

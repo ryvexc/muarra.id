@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LandingPageSetting;
 use App\Models\Setting;
 use App\Models\Staff;
 use App\Models\Tenant;
@@ -10,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class SettingsController extends Controller
@@ -22,11 +24,13 @@ class SettingsController extends Controller
         $userId = $userdata instanceof User ? $userdata->id : null;
 
         $settings = Setting::mapFor($tenantId, $userId);
+        $bannerImages = $tenant?->landingPageSettings?->banners() ?? [];
 
         return view('page.settings.index', [
             'userdata' => $userdata,
             'tenant' => $tenant,
             'settings' => $settings,
+            'bannerImages' => $bannerImages,
         ]);
     }
 
@@ -145,6 +149,82 @@ class SettingsController extends Controller
             ->to(route('settings.index').'#security')
             ->with('success', lang('Password updated successfully.'))
             ->with('settings_section', 'security');
+    }
+
+    public function storeBanner(Request $request): RedirectResponse
+    {
+        $user = currentUser();
+        $tenant = $this->resolveEditableTenant($user);
+        abort_if($tenant === null || ! ($user instanceof User), 403);
+
+        $request->validate([
+            'banners' => ['required', 'array', 'min:1'],
+            'banners.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ]);
+
+        $landingPageSetting = LandingPageSetting::query()->firstOrNew([
+            'tenant_id' => $tenant->id,
+        ]);
+
+        $banners = $landingPageSetting->banners();
+        $storedPaths = [];
+
+        try {
+            foreach ($request->file('banners', []) as $file) {
+                $path = $file->store("landing/banners/{$tenant->id}", 'public');
+                $storedPaths[] = $path;
+                $banners[] = $path;
+            }
+
+            $landingPageSetting->banner_path = array_values($banners);
+            $landingPageSetting->save();
+        } catch (\Throwable $e) {
+            if ($storedPaths !== []) {
+                Storage::disk('public')->delete($storedPaths);
+            }
+
+            throw $e;
+        }
+
+        return redirect()
+            ->to(route('settings.index').'#landing-page')
+            ->with('success', lang('Banner images uploaded successfully.'))
+            ->with('settings_section', 'landing-page');
+    }
+
+    public function deleteBanner(Request $request): RedirectResponse
+    {
+        $user = currentUser();
+        $tenant = $this->resolveEditableTenant($user);
+        abort_if($tenant === null || ! ($user instanceof User), 403);
+
+        $validated = $request->validate([
+            'banner_path' => ['required', 'string'],
+        ]);
+
+        $landingPageSetting = LandingPageSetting::query()
+            ->where('tenant_id', $tenant->id)
+            ->first();
+
+        $banners = $landingPageSetting?->banners() ?? [];
+        $targetPath = $validated['banner_path'];
+
+        abort_if($landingPageSetting === null || ! in_array($targetPath, $banners, true), 404);
+
+        $remaining = array_values(array_filter(
+            $banners,
+            fn (string $path): bool => $path !== $targetPath
+        ));
+
+        $landingPageSetting->banner_path = $remaining;
+        $landingPageSetting->save();
+
+        Storage::disk('public')->delete($targetPath);
+
+        return redirect()
+            ->to(route('settings.index').'#landing-page')
+            ->with('success', lang('Banner image deleted successfully.'))
+            ->with('settings_section', 'landing-page');
     }
 
     private function resolveEditableTenant(Staff|User $user): ?Tenant

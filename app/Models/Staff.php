@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App\Traits\HasNormalizedId;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -21,13 +21,15 @@ use Laravel\Sanctum\HasApiTokens;
 #[Hidden(['password', 'remember_token'])]
 class Staff extends Authenticatable
 {
-    use HasNormalizedId, HasApiTokens, Notifiable;
+    use HasApiTokens, HasNormalizedId, Notifiable;
 
-    public const ID_PREFIX = "STF";
+    public const ID_PREFIX = 'STF';
+
     public const ID_NUMBER_LENGTH = 4;
 
-    protected $table = "staffs";
-    protected $with = ["tenant", "branch", "absensi"];
+    protected $table = 'staffs';
+
+    protected $with = ['tenant', 'branch', 'absensi'];
 
     protected function casts(): array
     {
@@ -57,5 +59,10 @@ class Staff extends Authenticatable
         return $this->hasOne(AbsensiStaff::class, 'staff_id')
             ->where('created_at', '>=', now()->subHours(8))
             ->latestOfMany();
+    }
+
+    public function absensiLogs(): HasMany
+    {
+        return $this->hasMany(AbsensiStaff::class, 'staff_id');
     }
 }

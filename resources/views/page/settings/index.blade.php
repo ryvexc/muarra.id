@@ -68,6 +68,11 @@
                             <i class="fa-solid fa-receipt"></i>
                             <span>{{ lang("Receipt") }}</span>
                         </a>
+
+                        <a href="#landing-page" class="settings-nav-item">
+                            <i class="fa-solid fa-panorama"></i>
+                            <span>{{ lang("Landing Page") }}</span>
+                        </a>
                     </div>
                 @endif
             </aside>
@@ -288,6 +293,113 @@
                             </button>
                         </div>
                     </form>
+
+                    {{-- Landing Page --}}
+                    <div class="settings-card" id="landing-page">
+                        <div class="settings-card-header">
+                            <div>
+                                <h3>{{ lang("Landing Page") }}</h3>
+                                <p>{{ lang("Manage banner images displayed on your landing page.") }}</p>
+                            </div>
+                            <div class="settings-card-icon">
+                                <i class="fa-solid fa-panorama"></i>
+                            </div>
+                        </div>
+
+                        @if ($canEditMerchant)
+                            <form
+                                action="{{ route('settings.landing.banners.store') }}"
+                                method="POST"
+                                enctype="multipart/form-data"
+                                style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;"
+                            >
+                                @csrf
+                                <div class="settings-field" style="flex: 1; min-width: 240px;">
+                                    <label>{{ lang("Upload Banner Images") }}</label>
+                                    <input
+                                        type="file"
+                                        name="banners[]"
+                                        accept="image/png,image/jpeg,image/webp"
+                                        multiple
+                                        required
+                                    >
+                                    <span class="product-image-hint">{{ lang("JPG, PNG, or WEBP. Max 5MB each.") }}</span>
+                                </div>
+                                <button type="submit" class="settings-save-button">
+                                    <i class="fa-solid fa-upload" style="margin-right: 6px;"></i>
+                                    {{ lang("Upload Banner") }}
+                                </button>
+                            </form>
+                        @endif
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width: 0;">#</th>
+                                        <th style="width: 0;">{{ lang("PREVIEW") }}</th>
+                                        <th>{{ lang("FILE") }}</th>
+                                        <th style="width: 0; text-align: right;">{{ lang("ACTIONS") }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($bannerImages as $index => $bannerPath)
+                                        <tr>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>
+                                                <a href="{{ asset('storage/'.$bannerPath) }}" target="_blank" rel="noopener noreferrer">
+                                                    <img
+                                                        src="{{ asset('storage/'.$bannerPath) }}"
+                                                        alt="Banner {{ $index + 1 }}"
+                                                        style="width: 120px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block;"
+                                                    >
+                                                </a>
+                                            </td>
+                                            <td class="date-cell">{{ basename($bannerPath) }}</td>
+                                            <td class="actions">
+                                                <a
+                                                    class="icon-btn primary"
+                                                    href="{{ asset('storage/'.$bannerPath) }}"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    title="{{ lang('View Banner') }}"
+                                                >
+                                                    <i class="fa-solid fa-eye"></i>
+                                                </a>
+                                                @if ($canEditMerchant)
+                                                    <form
+                                                        action="{{ route('settings.landing.banners.delete') }}"
+                                                        method="POST"
+                                                        style="display: inline;"
+                                                        onsubmit="return confirm('{{ lang('Are you sure you want to delete this banner image?') }}');"
+                                                    >
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <input type="hidden" name="banner_path" value="{{ $bannerPath }}">
+                                                        <button type="submit" class="icon-btn delete" title="{{ lang('Delete') }}">
+                                                            <i class="fa-solid fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="date-cell" style="text-align: center;">
+                                                {{ lang("No banner images uploaded yet.") }}
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="settings-card-footer">
+                            <span>
+                                {{ $canEditMerchant ? lang("Uploaded banner images are saved for your tenant landing page.") : lang("Only the business owner can manage landing page banners.") }}
+                            </span>
+                        </div>
+                    </div>
                 @endif
 
                 {{-- Security --}}

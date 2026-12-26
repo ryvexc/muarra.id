@@ -1,13 +1,17 @@
 <?php
 
 use App\Models\Branch;
+use App\Models\LandingPageSetting;
 use App\Models\Role;
 use App\Models\Setting;
 use App\Models\Staff;
 use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
@@ -114,6 +118,8 @@ test('owner can save merchant profile to tenants and settings tables', function 
 test('manager cannot update merchant profile but can save receipt settings without user fk error', function () {
     $env = seedSettingsEnvironment();
 
+    Auth::guard('web')->logout();
+
     $this->actingAs($env['manager'], 'staff')
         ->post(route('settings.post'), [
             'section' => 'business',
@@ -121,6 +127,8 @@ test('manager cannot update merchant profile but can save receipt settings witho
             'merchant_slug' => 'unauthorized-slug',
         ])
         ->assertForbidden();
+
+    Auth::guard('web')->logout();
 
     $this->actingAs($env['manager'], 'staff')
         ->post(route('settings.post'), [
@@ -170,4 +178,99 @@ test('user can update password only when current password matches', function () 
         ->assertSessionHas('success');
 
     expect(Hash::check('newsecret123', $env['owner']->fresh()->password))->toBeTrue();
+});
+
+test('owner can upload, view, and delete landing page banner images in settings', function () {
+    Storage::fake('public');
+    $env = seedSettingsEnvironment();
+
+    $otherOwner = new User;
+    $otherOwner->name = 'Other Owner';
+    $otherOwner->email = 'other-owner-settings@example.test';
+    $otherOwner->password = 'password';
+    $otherOwner->role_id = $env['owner']->role_id;
+    $otherOwner->save();
+
+    $otherTenant = new Tenant;
+    $otherTenant->name = 'Other Tenant';
+    $otherTenant->slug = 'other-tenant';
+    $otherTenant->user_id = $otherOwner->id;
+    $otherTenant->save();
+
+    $otherBannerPath = UploadedFile::fake()->image('other.jpg', 1200, 400)
+        ->store("landing/banners/{$otherTenant->id}", 'public');
+
+    $otherLanding = LandingPageSetting::create([
+        'tenant_id' => $otherTenant->id,
+        'banner_path' => [$otherBannerPath],
+    ]);
+
+    $this->actingAs($env['owner'], 'web')
+        ->post(route('settings.landing.banners.store'), [
+            'banners' => [
+                UploadedFile::fake()->create('not-image.pdf', 100, 'application/pdf'),
+            ],
+        ])
+        ->assertSessionHasErrors('banners.0');
+
+    $this->actingAs($env['owner'], 'web')
+        ->post(route('settings.landing.banners.store'), [
+            'banners' => [
+                UploadedFile::fake()->image('banner-1.jpg', 1200, 400),
+                UploadedFile::fake()->image('banner-2.png', 1200, 400),
+            ],
+        ])
+        ->assertRedirect(route('settings.index').'#landing-page')
+        ->assertSessionHas('success');
+
+    $setting = LandingPageSetting::query()->where('tenant_id', $env['tenant']->id)->firstOrFail();
+    $banners = $setting->banners();
+
+    expect($banners)->toHaveCount(2);
+    Storage::disk('public')->assertExists($banners[0]);
+    Storage::disk('public')->assertExists($banners[1]);
+
+    $this->actingAs($env['owner'], 'web')
+        ->get(route('settings.index'))
+        ->assertOk()
+        ->assertSee('Landing Page')
+        ->assertSee(basename($banners[0]))
+        ->assertSee(basename($banners[1]))
+        ->assertDontSee(basename($otherBannerPath));
+
+    $this->actingAs($env['owner'], 'web')
+        ->delete(route('settings.landing.banners.delete'), [
+            'banner_path' => $otherBannerPath,
+        ])
+        ->assertNotFound();
+
+    Storage::disk('public')->assertExists($otherBannerPath);
+    expect($otherLanding->fresh()->banners())->toHaveCount(1);
+
+    $this->actingAs($env['owner'], 'web')
+        ->delete(route('settings.landing.banners.delete'), [
+            'banner_path' => $banners[0],
+        ])
+        ->assertRedirect(route('settings.index').'#landing-page')
+        ->assertSessionHas('success');
+
+    Storage::disk('public')->assertMissing($banners[0]);
+    Storage::disk('public')->assertExists($banners[1]);
+    expect($setting->fresh()->banners())->toBe([$banners[1]]);
+
+    Auth::guard('web')->logout();
+
+    $this->actingAs($env['manager'], 'staff')
+        ->post(route('settings.landing.banners.store'), [
+            'banners' => [UploadedFile::fake()->image('blocked.jpg', 800, 300)],
+        ])
+        ->assertForbidden();
+
+    Auth::guard('web')->logout();
+
+    $this->actingAs($env['manager'], 'staff')
+        ->delete(route('settings.landing.banners.delete'), [
+            'banner_path' => $banners[1],
+        ])
+        ->assertForbidden();
 });

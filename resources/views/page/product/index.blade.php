@@ -101,6 +101,7 @@
                         <thead>
                             <tr>
                                 <th style="width: 0;">{{ lang("PRODUCT ID") }}</th>
+                                <th style="width: 0;">{{ lang("IMAGE") }}</th>
                                 <th style="width: 0;">{{ lang("NAME") }}</th>
                                 <th style="width: 0;">{{ lang("CATEGORY") }}</th>
                                 <th style="width: 0;">{{ LANG("SUBCATEGORY") }}</th>
@@ -118,6 +119,15 @@
                                 <tr>
                                     <td>
                                         <div class="order-id"><span class="dot"></span>#{{ $product->normalizedId() }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="product-thumb">
+                                            @if ($product->image_path)
+                                                <img src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}">
+                                            @else
+                                                <i class="fa-regular fa-image"></i>
+                                            @endif
+                                        </div>
                                     </td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->category->name ?? "-" }}</td>

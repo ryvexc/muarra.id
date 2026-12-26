@@ -1732,6 +1732,114 @@ tbody tr.row-danger:hover{
     text-align: left;
 }
 
+.product-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: start;
+}
+
+.product-form-main {
+    min-width: 0;
+}
+
+.product-pricing-summary {
+    position: sticky;
+    top: 24px;
+    margin-bottom: 0;
+}
+
+.product-pricing-summary .summary-item {
+    justify-content: space-between;
+}
+
+@media (max-width: 1024px) {
+    .product-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-pricing-summary {
+        position: static;
+    }
+}
+
+.product-image-field {
+    grid-column: 1 / -1;
+}
+
+.product-image-upload {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.product-image-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.product-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-image-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.product-image-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.product-image-hint {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.product-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 
 /* Actions */
 

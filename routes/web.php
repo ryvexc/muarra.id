@@ -50,6 +50,7 @@ Route::prefix('/branch')->middleware(AnyAuthentication::class)->group(function (
 Route::prefix('/staff')->middleware(AnyAuthentication::class)->group(function () {
     Route::get('/', [StaffController::class, 'index'])->name('staff.index');
     Route::get('/absensi', [AbsensiStaffController::class, 'index'])->name('staff.absensi.index');
+    Route::get('/absensi/logs', [AbsensiStaffController::class, 'logs'])->name('staff.absensi.logs');
     Route::post('/', [StaffController::class, 'post'])->name('staff.post');
     Route::put('/{id}', [StaffController::class, 'edit'])->name('staff.edit');
     Route::delete('/{id}', [StaffController::class, 'delete'])->name('staff.delete');
@@ -125,6 +126,8 @@ Route::prefix('/tenants')->middleware(AnyAuthentication::class)->group(function 
 Route::prefix('/settings')->middleware(AnyAuthentication::class)->group(function () {
     Route::get('/', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('/', [SettingsController::class, 'post'])->name('settings.post');
+    Route::post('/landing-page/banners', [SettingsController::class, 'storeBanner'])->name('settings.landing.banners.store');
+    Route::delete('/landing-page/banners', [SettingsController::class, 'deleteBanner'])->name('settings.landing.banners.delete');
 });
 
 Route::prefix('/registered-users')->middleware(Authenticate::class)->group(function () {
@@ -170,6 +173,8 @@ Route::domain('{tenant}.ryve.org')
     ->middleware(ResolveTenant::class)
     ->group(function () {
         Route::get('/', [LandingPageController::class, 'index'])->name('landing.home');
+        Route::get('/menu', [LandingPageController::class, 'menu'])->name('landing.menu');
+        Route::get('/promo', [LandingPageController::class, 'promo'])->name('landing.promo');
 
         Route::prefix('auth')->group(function () {
             Route::get('signin', [CustomerController::class, 'signin'])->name('customer.auth.signin');

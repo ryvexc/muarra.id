@@ -2,7 +2,7 @@
 
 @section("content")
     <section>
-        <form method="POST" action="{{ route('product.edit', ['id' => $product->id]) }}" id="product-form">
+        <form method="POST" action="{{ route('product.edit', ['id' => $product->id]) }}" id="product-form" enctype="multipart/form-data">
             @csrf
             @method("PUT")
             <div class="page-header">
@@ -17,9 +17,21 @@
                 </button>
             </div>
 
-            <div class="form-card">
-                <div class="form-card-header">
-                    <h2>Product Information</h2>
+            @if ($errors->any())
+                <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171;">
+                    <ul style="margin: 0; padding-left: 18px;">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div class="product-form-layout">
+                <div class="product-form-main">
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <h2>Product Information</h2>
                     <p>Basic information about the product.</p>
                 </div>
 
@@ -37,7 +49,7 @@
                     <div class="form-group no-margin">
                         <label>Category</label>
 
-                        <select name="product_category_id" required>
+                        <select name="product_category_id" id="categorySelect" required>
                             <option value="" selected disabled>
                                 -- Select Category --
                             </option>
@@ -54,13 +66,17 @@
                     <div class="form-group no-margin">
                         <label>Subcategory</label>
 
-                        <select name="product_subcategory_id">
-                            <option value="" selected disabled>
+                        <select name="product_subcategory_id" id="subcategorySelect">
+                            <option value="">
                                 -- Select Subcategory --
                             </option>
 
                             @foreach ($subcategories as $subcategory)
-                                <option value="{{ $subcategory->id }}" @selected($subcategory->id == $product->subcategory->id)>
+                                <option
+                                    value="{{ $subcategory->id }}"
+                                    data-category-id="{{ $subcategory->product_category_id }}"
+                                    @selected($subcategory->id == $product->subcategory?->id)
+                                >
                                     {{ $subcategory->normalizedId() }} -
                                     {{ $subcategory->name }}
                                 </option>
@@ -103,6 +119,48 @@
                             >
                             Harga modal tidak boleh kurang dari ingredient cost.
                         </small>
+                    </div>
+
+                    {{-- Product Image --}}
+                    <div class="form-group no-margin product-image-field">
+                        <label>{{ lang("Product Image") }}</label>
+                        <div class="product-image-upload">
+                            <div class="product-image-preview" id="productImagePreview">
+                                <i class="fa-regular fa-image" id="productImagePlaceholder" style="{{ $product->image_path ? 'display: none;' : '' }}"></i>
+                                <img
+                                    id="productImagePreviewImg"
+                                    src="{{ $product->image_path ? asset('storage/'.$product->image_path) : '' }}"
+                                    alt="{{ $product->name }}"
+                                    style="{{ $product->image_path ? 'display: block;' : 'display: none;' }}"
+                                >
+                            </div>
+                            <div class="product-image-controls">
+                                <div class="product-image-actions">
+                                    <label class="btn" for="productImageInput" style="cursor: pointer; margin: 0;">
+                                        <i class="fa-solid fa-upload"></i>
+                                        {{ $product->image_path ? lang("Change Image") : lang("Upload Image") }}
+                                    </label>
+                                    <button
+                                        type="button"
+                                        class="btn-danger"
+                                        id="clearProductImageBtn"
+                                        style="{{ $product->image_path ? 'display: inline-flex;' : 'display: none;' }}"
+                                    >
+                                        <i class="fa-solid fa-trash"></i>
+                                        {{ lang("Remove Image") }}
+                                    </button>
+                                </div>
+                                <input
+                                    type="file"
+                                    id="productImageInput"
+                                    name="image"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    style="display: none;"
+                                >
+                                <input type="hidden" name="remove_image" id="removeImageInput" value="0">
+                                <span class="product-image-hint">{{ lang("JPG, PNG, or WEBP. Max 5MB.") }}</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -199,10 +257,11 @@
                         </table>
                     </div>
                 </div>
+                </div>
             </div>
 
             {{-- Pricing Summary --}}
-            <div class="form-card">
+            <aside class="form-card product-pricing-summary">
                 <div class="form-card-header">
                     <h2>Pricing Summary</h2>
                     <p>Product cost and estimated profit.</p>
@@ -244,6 +303,7 @@
                         </strong>
                     </div>
                 </div>
+            </aside>
             </div>
         </form>
     </section>
@@ -847,5 +907,94 @@
 
     updateIngredientIndexes();
     updatePricingSummary();
+</script>
+<script>
+    const productImageInput = document.getElementById('productImageInput');
+    const productImagePreviewImg = document.getElementById('productImagePreviewImg');
+    const productImagePlaceholder = document.getElementById('productImagePlaceholder');
+    const clearProductImageBtn = document.getElementById('clearProductImageBtn');
+    const removeImageInput = document.getElementById('removeImageInput');
+
+    if (productImageInput) {
+        productImageInput.addEventListener('change', function () {
+            const file = this.files && this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            removeImageInput.value = '0';
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                productImagePreviewImg.src = event.target.result;
+                productImagePreviewImg.style.display = 'block';
+                productImagePlaceholder.style.display = 'none';
+                clearProductImageBtn.style.display = 'inline-flex';
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearProductImageBtn.addEventListener('click', function () {
+            productImageInput.value = '';
+            removeImageInput.value = '1';
+            productImagePreviewImg.src = '';
+            productImagePreviewImg.style.display = 'none';
+            productImagePlaceholder.style.display = '';
+            clearProductImageBtn.style.display = 'none';
+        });
+    }
+</script>
+<script>
+    const categorySelect = document.getElementById('categorySelect');
+    const subcategorySelect = document.getElementById('subcategorySelect');
+
+    if (categorySelect && subcategorySelect) {
+        const placeholderOption = subcategorySelect.querySelector('option[value=""]');
+        const placeholderText = placeholderOption ? placeholderOption.textContent : '';
+        const allSubcategoryOptions = Array.from(subcategorySelect.options)
+            .filter(option => option.value !== '')
+            .map(option => ({
+                value: option.value,
+                text: option.textContent,
+                categoryId: option.dataset.categoryId || '',
+            }));
+
+        function syncSubcategories(preferredValue = '') {
+            const selectedCategoryId = categorySelect.value;
+            const matching = selectedCategoryId
+                ? allSubcategoryOptions.filter(option => option.categoryId === selectedCategoryId)
+                : [];
+
+            subcategorySelect.innerHTML = '';
+
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = placeholderText;
+            subcategorySelect.appendChild(defaultOption);
+
+            matching.forEach(optionData => {
+                const option = document.createElement('option');
+                option.value = optionData.value;
+                option.textContent = optionData.text;
+                option.dataset.categoryId = optionData.categoryId;
+                subcategorySelect.appendChild(option);
+            });
+
+            if (preferredValue && matching.some(option => option.value === preferredValue)) {
+                subcategorySelect.value = preferredValue;
+            } else {
+                subcategorySelect.value = '';
+            }
+
+            subcategorySelect.disabled = matching.length === 0;
+        }
+
+        syncSubcategories(subcategorySelect.value);
+
+        categorySelect.addEventListener('change', function () {
+            syncSubcategories('');
+        });
+    }
 </script>
 @endsection
